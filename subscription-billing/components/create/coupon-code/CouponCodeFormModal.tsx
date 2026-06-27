@@ -13,11 +13,20 @@ import type {
   CouponCodeFormValues,
   SubscriptionBillingModalMode,
 } from "../../../types/subscriptionBilling.types";
+import {
+  couponCountryOptions,
+  couponSubtypeOptions,
+  couponTypeOptions,
+  subscriptionBillingFormDefaults,
+  subscriptionBillingLabels,
+  subscriptionBillingStatusOptions,
+} from "../../../utils";
 
 interface CouponCodeFormModalProps {
   initialValue?: CouponCode | null;
   mode: SubscriptionBillingModalMode;
   open: boolean;
+  planOptions: Array<{ label: string; value: string }>;
   onClose: () => void;
   onSubmit: (values: CouponCodeFormValues, id?: string) => void;
 }
@@ -75,17 +84,17 @@ const DateField: React.FC<DateFieldProps> = ({ disabled = false, value, onChange
 };
 
 const statusFromCoupon = (status: CouponCode["status"]): CouponCodeFormValues["status"] =>
-  status === "inactive" ? "Inactive" : "Active";
+  status === "inactive" ? "Inactive" : subscriptionBillingFormDefaults.activeStatus;
 
 const getInitialValues = (initialValue?: CouponCode | null): CouponCodeFormValues => ({
   code: initialValue?.code ?? "",
   country: initialValue?.country ?? "",
   discountLabel: initialValue?.discountLabel ?? "",
   maxLimit: initialValue?.maxLimit === null || initialValue?.maxLimit === undefined
-    ? "09"
+    ? subscriptionBillingFormDefaults.couponMaxLimit
     : String(initialValue.maxLimit).padStart(2, "0"),
-  planName: initialValue?.planName ?? "Basic Plan",
-  status: initialValue ? statusFromCoupon(initialValue.status) : "Active",
+  planName: initialValue?.planName ?? subscriptionBillingFormDefaults.defaultPlanName,
+  status: initialValue ? statusFromCoupon(initialValue.status) : subscriptionBillingFormDefaults.activeStatus,
   subtype: initialValue?.subtype ?? "",
   type: initialValue?.type ?? "",
   validFrom: initialValue?.validFrom ?? "",
@@ -108,24 +117,41 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
   initialValue,
   mode,
   open,
+  planOptions,
   onClose,
   onSubmit,
 }) => {
-  const [plan, setPlan] = React.useState("Basic Plan");
+  const [plan, setPlan] = React.useState<string>(subscriptionBillingFormDefaults.defaultPlanName);
   const [type, setType] = React.useState("");
   const [subType, setSubType] = React.useState("");
   const [country, setCountry] = React.useState("");
   const [couponCode, setCouponCode] = React.useState("");
-  const [maxLimit, setMaxLimit] = React.useState("09");
+  const [maxLimit, setMaxLimit] = React.useState<string>(
+    subscriptionBillingFormDefaults.couponMaxLimit,
+  );
   const [discount, setDiscount] = React.useState("");
-  const [status, setStatus] = React.useState<CouponCodeFormValues["status"]>("Active");
+  const [status, setStatus] = React.useState<CouponCodeFormValues["status"]>(
+    subscriptionBillingFormDefaults.activeStatus,
+  );
   const [validFrom, setValidFrom] = React.useState("");
   const [expiryDate, setExpiryDate] = React.useState("");
   const isReadOnly = mode === "view";
 
   React.useEffect(() => {
     const nextValues = getInitialValues(initialValue);
-    setPlan(nextValues.planName);
+    
+    // Choose selected plan value safely based on options
+    let selectedPlan = nextValues.planName;
+    if (planOptions.length === 0) {
+      selectedPlan = "";
+    } else {
+      const exists = planOptions.some((opt) => opt.value === selectedPlan);
+      if (!exists) {
+        selectedPlan = planOptions[0]?.value ?? "";
+      }
+    }
+
+    setPlan(selectedPlan);
     setType(nextValues.type);
     setSubType(nextValues.subtype);
     setCountry(nextValues.country);
@@ -135,7 +161,7 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
     setStatus(nextValues.status);
     setValidFrom(nextValues.validFrom);
     setExpiryDate(nextValues.validUntil);
-  }, [initialValue, open]);
+  }, [initialValue, open, planOptions]);
 
   const handleGenerateCode = () => {
     setCouponCode(`COUPON${Math.floor(1000 + Math.random() * 9000)}`);
@@ -193,12 +219,7 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
       onClose={onClose}
       fullWidth
       maxWidth={false}
-      PaperProps={{
-        className: styles.dialogPaper,
-        sx: {
-          width: "min(720px, calc(100vw - 40px))",
-        },
-      }}
+      PaperProps={{ className: `${styles.dialogPaper} ${styles.billingFormDialogPaper}`.trim() }}
     >
       <DialogTitle className={styles.dialogHeader}>
         <div>
@@ -221,16 +242,24 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
             <TextInput
               label=""
               className={styles.textInput}
-              value={plan}
+              value={planOptions.length === 0 ? "" : plan}
               select
               size="small"
               margin="none"
               onChange={(event) => setPlan(event.target.value)}
-              disabled={isReadOnly}
+              disabled={isReadOnly || planOptions.length === 0}
             >
-              <MenuItem value="Basic Plan">Basic Plan</MenuItem>
-              <MenuItem value="Standard Plan">Standard Plan</MenuItem>
-              <MenuItem value="Premium Plan">Premium Plan</MenuItem>
+              {planOptions.length === 0 ? (
+                <MenuItem value="" disabled>
+                  No subscription plans available
+                </MenuItem>
+              ) : (
+                planOptions.map((option) => (
+                  <MenuItem key={option.value} value={option.value}>
+                    {option.label}
+                  </MenuItem>
+                ))
+              )}
             </TextInput>
           </div>
 
@@ -246,10 +275,11 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
               onChange={(event) => setType(event.target.value)}
               disabled={isReadOnly}
             >
-              <MenuItem value="">Select type</MenuItem>
-              <MenuItem value="School">School</MenuItem>
-              <MenuItem value="College">College</MenuItem>
-              <MenuItem value="Coaching">Coaching</MenuItem>
+              {couponTypeOptions.map((option) => (
+                <MenuItem key={option.value || "empty"} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
             </TextInput>
           </div>
 
@@ -265,11 +295,11 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
               onChange={(event) => setSubType(event.target.value)}
               disabled={isReadOnly}
             >
-              <MenuItem value="">Select sub type</MenuItem>
-              <MenuItem value="General School">General School</MenuItem>
-              <MenuItem value="Engineering College">Engineering College</MenuItem>
-              <MenuItem value="Degree College">Degree College</MenuItem>
-              <MenuItem value="Coaching Institute">Coaching Institute</MenuItem>
+              {couponSubtypeOptions.map((option) => (
+                <MenuItem key={option.value || "empty"} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
             </TextInput>
           </div>
 
@@ -285,10 +315,11 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
               onChange={(event) => setCountry(event.target.value)}
               disabled={isReadOnly}
             >
-              <MenuItem value="">Select country</MenuItem>
-              <MenuItem value="India">India</MenuItem>
-              <MenuItem value="United States">United States</MenuItem>
-              <MenuItem value="United Kingdom">United Kingdom</MenuItem>
+              {couponCountryOptions.map((option) => (
+                <MenuItem key={option.value || "empty"} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
             </TextInput>
           </div>
 
@@ -297,7 +328,7 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
             <div className={styles.inlineInputShell}>
               <input
                 className={styles.inlineNativeInput}
-                placeholder="Enter Coupon code"
+                placeholder="Click Generate Code"
                 value={couponCode}
                 onChange={(event) => setCouponCode(event.target.value)}
                 disabled={isReadOnly}
@@ -355,8 +386,11 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
               onChange={(event) => setStatus(event.target.value as CouponCodeFormValues["status"])}
               disabled={isReadOnly}
             >
-              <MenuItem value="Active">Active</MenuItem>
-              <MenuItem value="Inactive">Inactive</MenuItem>
+              {subscriptionBillingStatusOptions.map((option) => (
+                <MenuItem key={option.value} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
             </TextInput>
           </div>
 
@@ -375,10 +409,9 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
           <Button
             className={styles.saveButton}
             disabled={isSaveDisabled}
-            sx={{ fontSize: "14px" }}
             onClick={handleSubmit}
           >
-            {mode === "view" ? "Done" : "Save"}
+            {mode === "view" ? subscriptionBillingLabels.done : subscriptionBillingLabels.save}
           </Button>
         </div>
       </DialogContent>

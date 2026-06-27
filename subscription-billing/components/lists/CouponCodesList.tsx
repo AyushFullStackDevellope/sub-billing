@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import React from "react";
 
 import { Text } from "../../../../../components/common";
@@ -5,16 +6,26 @@ import Listing from "../../../../../components/listing";
 import { useCouponCodesListing } from "../../hooks";
 import styles from "../../styles/SubscriptionBilling.module.css";
 import type { CouponCode } from "../../types/subscriptionBilling.types";
+import { subscriptionBillingLabels } from "../../utils";
 
 interface CouponCodesListProps {
   isLoading: boolean;
   items: CouponCode[];
+  onCreate: () => void;
+  onDelete: (item: CouponCode) => void;
   onEdit: (item: CouponCode) => void;
   onView: (item: CouponCode) => void;
 }
 
-const CouponCodesList: React.FC<CouponCodesListProps> = ({ isLoading, items, onEdit, onView }) => {
-  const { actions, columns } = useCouponCodesListing({ onEdit, onView });
+const CouponCodesList: React.FC<CouponCodesListProps> = ({
+  isLoading,
+  items,
+  onCreate,
+  onDelete,
+  onEdit,
+  onView,
+}) => {
+  const { actions, columns } = useCouponCodesListing({ onDelete, onEdit, onView });
 
   if (isLoading) {
     return (
@@ -34,7 +45,7 @@ const CouponCodesList: React.FC<CouponCodesListProps> = ({ isLoading, items, onE
       table={{
         columns,
         actions,
-        actionsHeaderLabel: "ACTIONS",
+        actionsHeaderLabel: subscriptionBillingLabels.actionsHeader,
         actionsMenuLabel: "More coupon actions",
       }}
       card={{
@@ -51,8 +62,11 @@ const CouponCodesList: React.FC<CouponCodesListProps> = ({ isLoading, items, onE
       }}
       pagination={{ pageSize: 8, showSummary: true }}
       emptyState={{
-        title: "No coupon codes yet",
-        subtitle: "Coupon setup is waiting for validation and billing integration.",
+        title: "No coupon codes found",
+        subtitle: "Create coupon codes to manage discounts and promotional offers.",
+        buttonLabel: "Create Coupon Code",
+        buttonIcon: <Plus size={16} />,
+        onButtonClick: onCreate,
       }}
     />
   );

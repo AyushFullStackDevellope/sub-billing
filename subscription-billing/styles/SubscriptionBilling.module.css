@@ -1,3 +1,8 @@
+.page,
+.planCreateStandalone {
+  --subscription-plan-add-new: #4178EE;
+}
+
 .page {
   min-height: calc(100vh - 88px);
   padding: 16px;
@@ -9,6 +14,66 @@
   gap: 18px;
   width: 100%;
   margin: 0 auto;
+}
+
+.planCreateStandalone {
+  height: 100vh;
+  padding: 16px;
+  overflow: hidden;
+  background: var(--admin-page-bg);
+}
+
+.planCreateShell {
+  height: calc(100vh - 32px);
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.planCreateLayout {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.planCreateSidebar,
+.planCreateContent {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.planCreateSidebar {
+  scrollbar-gutter: stable;
+}
+
+.planStepPanel {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.subscriptionPlanStepIconActive {
+  border-color: #4178EE !important;
+  background: #4178EE !important;
+  color: var(--raw-ffffff) !important;
+}
+
+.planStepHeader {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--raw-rgba-23-59-105-0-08);
+}
+
+.planStepTitle {
+  color: var(--raw-173b69);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.planSectionSubtitle {
+  color: var(--raw-6b84a5);
+  font-size: 0.88rem;
 }
 
 .panel {
@@ -184,6 +249,11 @@
   overflow: hidden;
 }
 
+.billingFormDialogPaper:global(.MuiDialog-paper) {
+  width: min(760px, calc(100vw - 40px));
+  max-width: min(760px, calc(100vw - 40px));
+}
+
 .createDialogPaper {
   border-radius: 14px;
   overflow: hidden;
@@ -321,6 +391,7 @@
 
 .inlineNativeInput::placeholder {
   color: var(--raw-8aa0bd);
+  font-weight: 400;
   opacity: 1;
 }
 
@@ -361,6 +432,7 @@
   border-radius: 6px;
   background: var(--raw-173b69) !important;
   color: var(--raw-ffffff) !important;
+  font-size: 14px;
   text-transform: none;
 }
 
@@ -499,207 +571,10 @@
   line-height: 1.35;
 }
 
-.planCreatePage {
-  display: grid;
-  gap: 14px;
-}
-
-.planCreateTopBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.planCreateTitle {
-  color: var(--raw-173b69);
-  font-size: 1rem;
-}
-
-.planTopActions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.planPrimaryButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 116px;
-  height: 40px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--raw-173b69);
-  color: var(--raw-ffffff);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.planPrimaryButton:disabled {
-  background: var(--status-neutral-bg);
-  color: var(--status-neutral-text);
-  cursor: not-allowed;
-}
-
-.planIconButton,
-.planCloseButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 8px;
-  color: var(--raw-173b69);
-  cursor: pointer;
-}
-
-.planIconButton {
-  background: var(--raw-173b69);
-  color: var(--raw-ffffff);
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.planCloseButton {
-  border-radius: 999px;
-  background: var(--raw-rgba-23-59-105-0-14);
-}
-
-.planCreateLayout {
-  display: grid;
-  grid-template-columns: 380px minmax(0, 1fr);
-  gap: 12px;
-  align-items: stretch;
-}
-
-.planStepSidebar,
-.planStepContent {
-  border: 1px solid var(--raw-rgba-23-59-105-0-14);
-  border-radius: 18px;
-  background: var(--panel-bg);
-  box-shadow: var(--panel-shadow);
-}
-
-.planStepSidebar {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  min-height: 700px;
-  padding: 10px;
-}
-
-.planStepButton {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid var(--raw-rgba-23-59-105-0-1);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--raw-173b69);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.planStepButtonActive {
-  border-color: var(--raw-rgba-37-99-235-0-2);
-  background: var(--raw-cfe0ff);
-}
-
-.planStepIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: var(--surface-control-bg-soft);
-  color: var(--raw-173b69);
-  flex: 0 0 auto;
-}
-
-.planStepButtonActive .planStepIcon {
-  background: var(--action-primary-bg);
-  color: var(--action-primary-text);
-}
-
-.planStepButton {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.planStepText {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-}
-
-.planStepTitle {
-  color: var(--raw-173b69);
-  font-size: 0.94rem;
-  line-height: 1.15;
-}
-
-.planStepButtonActive .planStepTitle {
-  color: #2d6eff;
-}
-
-.planStepSubtitle {
-  color: var(--raw-6b84a5);
-  font-size: 0.82rem;
-  line-height: 1.25;
-}
-
-.planStepContent {
-  position: relative;
-  min-height: 700px;
-  padding: 26px 30px 84px;
-}
-
-.planSectionStack {
-  display: grid;
-  gap: 18px;
-}
-
-.planSectionHeader {
-  display: grid;
-  gap: 8px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--raw-rgba-23-59-105-0-14);
-}
-
-.planSectionTitle {
-  color: var(--raw-173b69);
-  font-size: 1.08rem;
-}
-
-.planSectionSubtitle {
-  color: var(--raw-6b84a5);
-  font-size: 0.88rem;
-}
-
-.planFormGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 26px;
-}
-
 .planFieldFull {
   grid-column: 1 / -1;
   display: grid;
   gap: 7px;
-}
-
-.planFieldLabel {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--raw-173b69);
-  font-size: 0.9rem;
-  font-weight: 700;
 }
 
 .planTextarea {
@@ -717,7 +592,9 @@
 }
 
 .planTextarea::placeholder {
-  color: var(--raw-8aa0bd);
+  color: var(--input-placeholder);
+  font-weight: 400;
+  opacity: 1;
 }
 
 .planPricingPanel {
@@ -727,130 +604,133 @@
   background: var(--surface);
 }
 
-.planOptionTableWrap {
-  overflow-x: auto;
-  border-radius: 8px;
+.planPricingPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--raw-rgba-23-59-105-0-08);
 }
 
-.planOptionTable {
-  width: 100%;
-  min-width: 860px;
-  border-collapse: collapse;
+.planPricingPanelTitle {
   color: var(--raw-173b69);
+  font-size: 0.96rem;
+  line-height: 1.2;
 }
 
-.planOptionTable th {
-  height: 56px;
-  padding: 0 22px;
-  background: #e4e4e4;
-  font-size: 0.82rem;
-  text-align: left;
+.planPricingDeleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--raw-ef4444) 24%, transparent);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--raw-ef4444);
+  cursor: pointer;
 }
 
-.planOptionTable td {
-  height: 62px;
-  padding: 0 22px;
-  border-bottom: 1px solid var(--raw-rgba-23-59-105-0-1);
-  font-weight: 700;
-  vertical-align: middle;
+.planPricingDeleteButton:hover {
+  background: color-mix(in srgb, var(--raw-ef4444) 8%, transparent);
 }
 
 .planMetadata {
-  max-width: 220px;
+  max-width: 100%;
   color: var(--raw-244f84);
   font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
-.planToggle {
-  position: relative;
-  display: inline-flex;
-  width: 38px;
-  height: 18px;
-  border-radius: 999px;
-  background: #b7c5d5;
+.planOptionDataTable {
+  table-layout: fixed;
 }
 
-.planToggle::after {
-  content: "";
-  position: absolute;
-  top: -3px;
-  left: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  background: #9fb0c2;
+.planOptionDefaultColumn {
+  width: 10%;
 }
 
-.planToggleActive {
-  background: #b6cdfd;
+.planOptionValueColumn {
+  width: 15%;
 }
 
-.planToggleActive::after {
-  left: 14px;
-  background: #4b82ff;
+.planOptionPriceColumn {
+  width: 14%;
 }
 
-.planRowActionButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 40px;
-  border: 0;
-  border-radius: 6px;
-  background: #008678;
-  color: var(--raw-ffffff);
-  cursor: pointer;
+.planOptionLabelColumn {
+  width: 19%;
 }
 
-.planAddRow {
-  display: flex;
-  justify-content: flex-end;
+.planOptionMetadataColumn {
+  width: 31%;
 }
 
-.planOutlineButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 154px;
-  height: 44px;
-  padding: 0 18px;
-  border: 2px solid #3478ff;
-  border-radius: 8px;
-  background: var(--surface);
-  color: #1267ff;
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
+.planOptionActionsColumn {
+  width: 11%;
 }
 
-.planContinueRow {
-  position: absolute;
-  right: 30px;
-  bottom: 30px;
+.planOptionActionCell {
+  text-align: center;
+  vertical-align: middle;
 }
 
-.planTrialPanel {
+.planTrialSection {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 26px;
-  align-items: end;
-  max-width: 760px;
+  gap: 12px;
 }
 
-.planCheckRow {
+.planTrialLabel {
+  color: var(--raw-173b69);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.planTrialControlRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 62px;
+  padding: 10px 22px 10px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.planTrialToggleLabel {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   color: var(--raw-173b69);
   font-weight: 700;
 }
 
-.planCheckRow input {
-  width: 18px;
-  height: 18px;
+.planTrialDaysControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--raw-6b84a5);
+  font-weight: 700;
+}
+
+.planTrialDaysInput {
+  width: 90px;
+}
+
+.planTrialDaysInput :global(.MuiOutlinedInput-root) {
+  min-height: 40px;
+}
+
+.planTrialDaysInput :global(input) {
+  color: var(--raw-173b69);
+  font-weight: 700;
 }
 
 .planFeatureList {
@@ -882,14 +762,39 @@
 }
 
 .planDeleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: transparent;
   color: var(--raw-ef4444);
   cursor: pointer;
+  padding: 0;
 }
 
-.planDragIcon {
-  color: var(--raw-173b69);
+.planAddActionRow {
+  padding: 18px 0 0;
+}
+
+.planAddButton:global(.MuiButton-root) {
+  border-color: var(--subscription-plan-add-new);
+  color: var(--subscription-plan-add-new);
+}
+
+.planAddButton:global(.MuiButton-root):hover {
+  border-color: color-mix(in srgb, var(--subscription-plan-add-new) 84%, black);
+  background: transparent;
+  color: color-mix(in srgb, var(--subscription-plan-add-new) 84%, black);
+}
+
+.planAddButton:global(.MuiButton-root.Mui-focusVisible) {
+  outline: 2px solid color-mix(in srgb, var(--subscription-plan-add-new) 42%, transparent);
+  outline-offset: 2px;
+}
+
+.planAddButton:global(.MuiButton-root.Mui-disabled) {
+  border-color: color-mix(in srgb, var(--subscription-plan-add-new) 34%, transparent);
+  color: color-mix(in srgb, var(--subscription-plan-add-new) 42%, transparent);
 }
 
 .planSmallDialogPaper {
@@ -930,20 +835,13 @@
     grid-template-columns: 1fr;
   }
 
-  .planCreateLayout,
-  .planFormGrid,
-  .planTrialPanel,
   .planDialogGrid {
     grid-template-columns: 1fr;
   }
 
-  .planStepSidebar,
-  .planStepContent {
-    min-height: auto;
-  }
-
-  .planStepContent {
-    padding: 22px 18px 86px;
+  .planTrialControlRow {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .createOptions {

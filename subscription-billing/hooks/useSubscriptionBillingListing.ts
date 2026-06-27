@@ -17,7 +17,9 @@ import {
 type BillingListItem = AgreementKey | CouponCode | SubscriptionPlan;
 
 interface UseSubscriptionBillingListingParams<TItem extends BillingListItem> {
+  onDelete?: (item: TItem) => void;
   onEdit?: (item: TItem) => void;
+  onRevoke?: (item: TItem) => void;
   onView?: (item: TItem) => void;
 }
 
@@ -71,6 +73,7 @@ const statusChipProps = (value: string): Partial<ChipProps> => {
 const formatLimit = (value: number | null) => (value === null ? "-" : String(value).padStart(2, "0"));
 
 export const useSubscriptionPlansListing = ({
+  onDelete,
   onEdit,
   onView,
 }: UseSubscriptionBillingListingParams<SubscriptionPlan>) => {
@@ -151,14 +154,20 @@ export const useSubscriptionPlansListing = ({
         label: "Edit",
         onClick: onEdit ?? (() => undefined),
       },
+      {
+        id: "delete",
+        label: "Delete",
+        onClick: onDelete ?? (() => undefined),
+      },
     ],
-    [onEdit, onView],
+    [onDelete, onEdit, onView],
   );
 
   return { actions, columns };
 };
 
 export const useCouponCodesListing = ({
+  onDelete,
   onEdit,
   onView,
 }: UseSubscriptionBillingListingParams<CouponCode>) => {
@@ -252,15 +261,22 @@ export const useCouponCodesListing = ({
         label: "Edit",
         onClick: onEdit ?? (() => undefined),
       },
+      {
+        id: "delete",
+        label: "Delete",
+        onClick: onDelete ?? (() => undefined),
+      },
     ],
-    [onEdit, onView],
+    [onDelete, onEdit, onView],
   );
 
   return { actions, columns };
 };
 
 export const useAgreementKeysListing = ({
+  onDelete,
   onEdit,
+  onRevoke,
   onView,
 }: UseSubscriptionBillingListingParams<AgreementKey>) => {
   const columns = React.useMemo<ListingTableColumn<AgreementKey>[]>(
@@ -301,6 +317,13 @@ export const useAgreementKeysListing = ({
         width: "minmax(150px, 0.85fr)",
       },
       {
+        key: "aiCredits",
+        header: "AI CREDITS",
+        type: "number",
+        getValue: (item) => item.aiCredits,
+        width: "minmax(130px, 0.76fr)",
+      },
+      {
         key: "validFrom",
         header: "VALID FROM",
         type: "string",
@@ -339,8 +362,19 @@ export const useAgreementKeysListing = ({
         label: "Edit",
         onClick: onEdit ?? (() => undefined),
       },
+      {
+        id: "delete",
+        label: "Delete",
+        onClick: onDelete ?? (() => undefined),
+      },
+      {
+        id: "revoke",
+        label: "Revoke",
+        hidden: (item) => item.status === "revoked",
+        onClick: onRevoke ?? (() => undefined),
+      },
     ],
-    [onEdit, onView],
+    [onDelete, onEdit, onRevoke, onView],
   );
 
   return { actions, columns };

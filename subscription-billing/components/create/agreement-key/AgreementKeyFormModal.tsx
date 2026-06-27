@@ -13,6 +13,11 @@ import type {
   AgreementKeyFormValues,
   SubscriptionBillingModalMode,
 } from "../../../types/subscriptionBilling.types";
+import {
+  subscriptionBillingFormDefaults,
+  subscriptionBillingLabels,
+  subscriptionBillingStatusOptions,
+} from "../../../utils";
 
 interface AgreementKeyFormModalProps {
   initialValue?: AgreementKey | null;
@@ -75,16 +80,18 @@ const DateField: React.FC<DateFieldProps> = ({ disabled = false, value, onChange
 };
 
 const statusFromAgreement = (status: AgreementKey["status"]): AgreementKeyFormValues["status"] =>
-  status === "inactive" ? "Inactive" : "Active";
+  status === "inactive" ? "Inactive" : subscriptionBillingFormDefaults.activeStatus;
 
 const getInitialValues = (initialValue?: AgreementKey | null): AgreementKeyFormValues => ({
-  aiCredits: "",
+  aiCredits: initialValue ? String(initialValue.aiCredits) : "",
   branchCount: initialValue ? String(initialValue.branchCount) : "",
   expiresAt: initialValue?.expiresAt ?? "",
   issuedAt: initialValue?.issuedAt ?? "",
-  keyName: initialValue?.keyName ?? "AGREEMENT.KEY",
+  keyName: initialValue?.keyName ?? "",
   peopleLimit: initialValue ? String(initialValue.peopleLimit) : "",
-  status: initialValue ? statusFromAgreement(initialValue.status) : "Active",
+  status: initialValue
+    ? statusFromAgreement(initialValue.status)
+    : subscriptionBillingFormDefaults.activeStatus,
   storageLimitLabel: initialValue?.storageLimitLabel ?? "",
   userCount: initialValue ? String(initialValue.userCount) : "",
 });
@@ -108,13 +115,15 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
   onClose,
   onSubmit,
 }) => {
-  const [agreementKey, setAgreementKey] = React.useState("AGREEMENT.KEY");
+  const [agreementKey, setAgreementKey] = React.useState<string>("");
   const [userCount, setUserCount] = React.useState("");
   const [branchCount, setBranchCount] = React.useState("");
   const [storageLimit, setStorageLimit] = React.useState("");
   const [peopleLimit, setPeopleLimit] = React.useState("");
   const [aiCredits, setAiCredits] = React.useState("");
-  const [status, setStatus] = React.useState<AgreementKeyFormValues["status"]>("Active");
+  const [status, setStatus] = React.useState<AgreementKeyFormValues["status"]>(
+    subscriptionBillingFormDefaults.activeStatus,
+  );
   const [validFrom, setValidFrom] = React.useState("");
   const [expiryDate, setExpiryDate] = React.useState("");
   const isReadOnly = mode === "view";
@@ -133,7 +142,7 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
   }, [initialValue, open]);
 
   const handleGenerateKey = () => {
-    setAgreementKey("AGREEMENT.KEY");
+    setAgreementKey(`AGREEMENT-${Math.floor(1000 + Math.random() * 9000)}`);
   };
 
   const handleNumberKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -198,12 +207,7 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
       onClose={onClose}
       fullWidth
       maxWidth={false}
-      PaperProps={{
-        className: styles.dialogPaper,
-        sx: {
-          width: "min(720px, calc(100vw - 40px))",
-        },
-      }}
+      PaperProps={{ className: `${styles.dialogPaper} ${styles.billingFormDialogPaper}`.trim() }}
     >
       <DialogTitle className={styles.dialogHeader}>
         <div>
@@ -226,7 +230,7 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
             <div className={styles.inlineInputShell}>
               <input
                 className={styles.inlineNativeInput}
-                placeholder="AGREEMENT.KEY"
+                placeholder="Click Generate Key"
                 value={agreementKey}
                 onChange={(event) => setAgreementKey(event.target.value)}
                 disabled={isReadOnly}
@@ -336,8 +340,11 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
               onChange={(event) => setStatus(event.target.value as AgreementKeyFormValues["status"])}
               disabled={isReadOnly}
             >
-              <MenuItem value="Active">Active</MenuItem>
-              <MenuItem value="Inactive">Inactive</MenuItem>
+              {subscriptionBillingStatusOptions.map((option) => (
+                <MenuItem key={option.value} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
             </TextInput>
           </div>
 
@@ -356,10 +363,9 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
           <Button
             className={styles.saveButton}
             disabled={isSaveDisabled}
-            sx={{ fontSize: "14px" }}
             onClick={handleSubmit}
           >
-            {mode === "view" ? "Done" : "Save"}
+            {mode === "view" ? subscriptionBillingLabels.done : subscriptionBillingLabels.save}
           </Button>
         </div>
       </DialogContent>

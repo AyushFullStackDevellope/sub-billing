@@ -104,6 +104,7 @@ export interface CouponCode {
 
 export interface AgreementKey {
   id: string;
+  aiCredits: number;
   keyName: string;
   tenantName: string;
   status: AgreementKeyStatus;
@@ -138,6 +139,7 @@ export interface SubscriptionPlanFormValues {
   monthlyPrice: string;
   planCode: string;
   planName: string;
+  pricingOptions: SubscriptionPlanPricingOption[];
   quarterlyPrice: string;
   status: "Active" | "Inactive";
   storageOptions: SubscriptionPlanOption[];
@@ -146,6 +148,16 @@ export interface SubscriptionPlanFormValues {
   trialEnabled: boolean;
   type: string;
   userLimitOptions: SubscriptionPlanOption[];
+  yearlyPrice: string;
+}
+
+export interface SubscriptionPlanPricingOption {
+  id: string;
+  country: string;
+  currency: string;
+  halfYearlyPrice: string;
+  monthlyPrice: string;
+  quarterlyPrice: string;
   yearlyPrice: string;
 }
 

@@ -2,8 +2,9 @@ import { ChartNoAxesColumn, List, Plus, Undo2 } from "lucide-react";
 import React from "react";
 
 import { Button } from "../../../../components/common";
-import { HeaderBar } from "../../../../components/listing";
+import HeaderBar from "../../../../components/listing/HeaderBar";
 import { themeColors } from "../../../../theme";
+import { subscriptionBillingLabels } from "../utils";
 
 interface SubscriptionBillingHeaderProps {
   currentCount: number;
@@ -64,7 +65,7 @@ const SubscriptionBillingHeader: React.FC<SubscriptionBillingHeaderProps> = ({
         ariaLabel: placeholder,
       },
       filter: {
-        label: "Filter",
+        label: subscriptionBillingLabels.filter,
         onClick: () => {},
       },
       extraControls: (
@@ -83,7 +84,7 @@ const SubscriptionBillingHeader: React.FC<SubscriptionBillingHeaderProps> = ({
       actions: [
         {
           id: "create",
-          label: "Create",
+          label: subscriptionBillingLabels.create,
           icon: <Plus size={18} />,
           onClick: onCreate,
           priority: "primary",

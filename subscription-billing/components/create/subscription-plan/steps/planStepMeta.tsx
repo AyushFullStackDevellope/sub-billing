@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import React from "react";
 
-import type { SubscriptionPlanStepId } from "../../../../types/subscriptionBilling.types";
+import type { SubscriptionPlanStepMeta } from "../../../../types/subscriptionPlanForm.types";
 
 export const SUBSCRIPTION_PLAN_CREATE_STEPS = [
   {
@@ -22,6 +22,7 @@ export const SUBSCRIPTION_PLAN_CREATE_STEPS = [
   {
     id: "pricing",
     icon: <PanelTop size={20} />,
+    required: true,
     title: "Pricing",
     subtitle: "Base price",
   },
@@ -55,14 +56,6 @@ export const SUBSCRIPTION_PLAN_CREATE_STEPS = [
     title: "Plan Features",
     subtitle: "Select features included in plan",
   },
-] satisfies Array<{
-  id: SubscriptionPlanStepId;
-  icon: React.ReactNode;
-  required?: boolean;
-  title: string;
-  subtitle: string;
-}>;
-
-export const SUBSCRIPTION_PLAN_STEP_ORDER = SUBSCRIPTION_PLAN_CREATE_STEPS.map((step) => step.id);
+] satisfies SubscriptionPlanStepMeta[];
 
   
