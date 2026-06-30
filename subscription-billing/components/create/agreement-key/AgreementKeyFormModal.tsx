@@ -88,12 +88,11 @@ const getInitialValues = (initialValue?: AgreementKey | null): AgreementKeyFormV
   expiresAt: initialValue?.expiresAt ?? "",
   issuedAt: initialValue?.issuedAt ?? "",
   keyName: initialValue?.keyName ?? "",
-  peopleLimit: initialValue ? String(initialValue.peopleLimit) : "",
   status: initialValue
     ? statusFromAgreement(initialValue.status)
     : subscriptionBillingFormDefaults.activeStatus,
   storageLimitLabel: initialValue?.storageLimitLabel ?? "",
-  userCount: initialValue ? String(initialValue.userCount) : "",
+  userLimit: initialValue ? String(initialValue.userLimit) : "",
 });
 
 const getAgreementModalTitle = (mode: SubscriptionBillingModalMode) => {
@@ -116,10 +115,9 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
   onSubmit,
 }) => {
   const [agreementKey, setAgreementKey] = React.useState<string>("");
-  const [userCount, setUserCount] = React.useState("");
+  const [userLimit, setUserLimit] = React.useState("");
   const [branchCount, setBranchCount] = React.useState("");
   const [storageLimit, setStorageLimit] = React.useState("");
-  const [peopleLimit, setPeopleLimit] = React.useState("");
   const [aiCredits, setAiCredits] = React.useState("");
   const [status, setStatus] = React.useState<AgreementKeyFormValues["status"]>(
     subscriptionBillingFormDefaults.activeStatus,
@@ -131,10 +129,9 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
   React.useEffect(() => {
     const nextValues = getInitialValues(initialValue);
     setAgreementKey(nextValues.keyName);
-    setUserCount(nextValues.userCount);
+    setUserLimit(nextValues.userLimit);
     setBranchCount(nextValues.branchCount);
     setStorageLimit(nextValues.storageLimitLabel);
-    setPeopleLimit(nextValues.peopleLimit);
     setAiCredits(nextValues.aiCredits);
     setStatus(nextValues.status);
     setValidFrom(nextValues.issuedAt);
@@ -158,20 +155,18 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
       expiresAt: expiryDate,
       issuedAt: validFrom,
       keyName: agreementKey,
-      peopleLimit,
       status,
       storageLimitLabel: storageLimit,
-      userCount,
+      userLimit,
     }),
     [
       agreementKey,
       aiCredits,
       branchCount,
       expiryDate,
-      peopleLimit,
       status,
       storageLimit,
-      userCount,
+      userLimit,
       validFrom,
     ],
   );
@@ -180,9 +175,8 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
     mode !== "view" &&
     [
       currentValues.keyName,
-      currentValues.userCount,
+      currentValues.userLimit,
       currentValues.branchCount,
-      currentValues.peopleLimit,
       currentValues.storageLimitLabel,
       currentValues.aiCredits,
       currentValues.status,
@@ -247,18 +241,18 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
           </div>
 
           <div className={styles.field}>
-            <FieldLabel>No. of Users</FieldLabel>
+            <FieldLabel>User Limit</FieldLabel>
             <TextInput
               label=""
               type="number"
               className={styles.textInput}
-              placeholder="Enter no. of users"
-              value={userCount}
+              placeholder="Enter user limit"
+              value={userLimit}
               size="small"
               margin="none"
               inputProps={{ min: 0, step: 1 }}
               onKeyDown={handleNumberKeyDown}
-              onChange={(event) => setUserCount(event.target.value)}
+              onChange={(event) => setUserLimit(event.target.value)}
               disabled={isReadOnly}
             />
           </div>
@@ -281,32 +275,15 @@ const AgreementKeyFormModal: React.FC<AgreementKeyFormModalProps> = ({
           </div>
 
           <div className={styles.field}>
-            <FieldLabel>Storage Limit</FieldLabel>
+            <FieldLabel>Storage Limit (GB)</FieldLabel>
             <TextInput
               label=""
               className={styles.textInput}
-              placeholder="Enter storage limit"
+              placeholder="Enter storage limit in GB"
               value={storageLimit}
               size="small"
               margin="none"
               onChange={(event) => setStorageLimit(event.target.value)}
-              disabled={isReadOnly}
-            />
-          </div>
-
-          <div className={styles.field}>
-            <FieldLabel>People Limit</FieldLabel>
-            <TextInput
-              label=""
-              type="number"
-              className={styles.textInput}
-              placeholder="Enter people limit"
-              value={peopleLimit}
-              size="small"
-              margin="none"
-              inputProps={{ min: 0, step: 1 }}
-              onKeyDown={handleNumberKeyDown}
-              onChange={(event) => setPeopleLimit(event.target.value)}
               disabled={isReadOnly}
             />
           </div>

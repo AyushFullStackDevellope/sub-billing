@@ -36,6 +36,24 @@ export const isSubscriptionPricingValid = (values: SubscriptionPlanFormValues) =
   Boolean(values.quarterlyPrice.trim()) &&
   Boolean(values.halfYearlyPrice.trim());
 
+const hasValidOptionRows = (
+  rows: SubscriptionPlanFormValues["storageOptions"],
+) =>
+  rows.length > 0 &&
+  rows.some((row) => row.isDefault) &&
+  !hasIncompleteOptionRows(rows);
+
+const hasIncompleteOptionRows = (
+  rows: SubscriptionPlanFormValues["storageOptions"],
+) =>
+  rows.some(
+    (row) =>
+      !row.value.trim() ||
+      !row.displayLabel.trim() ||
+      !row.extraPrice.trim() ||
+      !row.metadata.trim(),
+  );
+
 export const isSubscriptionPlanStepValid = (
   step: SubscriptionPlanStepId,
   values: SubscriptionPlanFormValues,
@@ -48,6 +66,18 @@ export const isSubscriptionPlanStepValid = (
 
   if (step === "pricing") {
     return isSubscriptionPricingValid(values);
+  }
+
+  if (step === "storage") {
+    return hasValidOptionRows(values.storageOptions);
+  }
+
+  if (step === "user-limits") {
+    return hasValidOptionRows(values.userLimitOptions);
+  }
+
+  if (step === "ai-credits") {
+    return hasValidOptionRows(values.aiCreditOptions);
   }
 
   return true;
@@ -81,6 +111,42 @@ export const getSubscriptionPlanStepRequirements = (
       !values.quarterlyPrice.trim() ? "Quarterly price is required." : null,
       !values.halfYearlyPrice.trim() ? "Half yearly price is required." : null,
       !values.yearlyPrice.trim() ? "Yearly price is required." : null,
+    ].filter((item): item is string => Boolean(item));
+  }
+
+  if (step === "storage") {
+    return [
+      values.storageOptions.length === 0 ? "Add at least one storage option." : null,
+      values.storageOptions.length > 0 && !values.storageOptions.some((row) => row.isDefault)
+        ? "Select one storage option as default."
+        : null,
+      hasIncompleteOptionRows(values.storageOptions)
+        ? "Complete all storage option details."
+        : null,
+    ].filter((item): item is string => Boolean(item));
+  }
+
+  if (step === "user-limits") {
+    return [
+      values.userLimitOptions.length === 0 ? "Add at least one user limit option." : null,
+      values.userLimitOptions.length > 0 && !values.userLimitOptions.some((row) => row.isDefault)
+        ? "Select one user limit option as default."
+        : null,
+      hasIncompleteOptionRows(values.userLimitOptions)
+        ? "Complete all user limit option details."
+        : null,
+    ].filter((item): item is string => Boolean(item));
+  }
+
+  if (step === "ai-credits") {
+    return [
+      values.aiCreditOptions.length === 0 ? "Add at least one AI credit option." : null,
+      values.aiCreditOptions.length > 0 && !values.aiCreditOptions.some((row) => row.isDefault)
+        ? "Select one AI credit option as default."
+        : null,
+      hasIncompleteOptionRows(values.aiCreditOptions)
+        ? "Complete all AI credit option details."
+        : null,
     ].filter((item): item is string => Boolean(item));
   }
 

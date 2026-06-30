@@ -1,38 +1,25 @@
 import type {
+  InstituteDetailActivity,
+  InstituteDetailDocument,
+  InstituteDetailSignupStep,
+  InstituteDetailTos,
   SubscriptionBillingTab,
   SubscriptionBillingTabId,
   SubscriptionPlanFormValues,
-  SubscriptionPlanOption,
   SubscriptionPlanStepId,
+  TenantInstituteSubscription,
 } from "../types/subscriptionBilling.types";
 
 export const subscriptionBillingPermissions = {
-  agreement: {
-    create: "subscription_billing.agreement.create",
-    delete: "subscription_billing.agreement.delete",
-    view: "subscription_billing.agreement.view",
-  },
-  coupon: {
-    create: "subscription_billing.coupon.create",
-    delete: "subscription_billing.coupon.delete",
-    view: "subscription_billing.coupon.view",
-  },
-  institues: {
-    create: "subscription_billing.institues.create",
-    deactivate: "subscription_billing.institues.deactivate",
-    detail: "subscription_billing.institues.detail",
-    edit: "subscription_billing.institues.edit",
-    list: "subscription_billing.institues.list",
-    share: "subscription_billing.institues.share",
-  },
-  subscriptions: {
-    create: "subscription_billing.subscriptions.create",
-    deactivate: "subscription_billing.subscriptions.deactivate",
-    delete: "subscription_billing.subscriptions.delete",
-    detail: "subscription_billing.subscriptions.detail",
-    edit: "subscription_billing.subscriptions.edit",
-    list: "subscription_billing.subscriptions.list",
-  },
+  auditView: "subscription_billing.audit_view",
+  create: "subscription_billing.create",
+  deactivate: "subscription_billing.deactivate",
+  delete: "subscription_billing.delete",
+  edit: "subscription_billing.edit",
+  revoke: "subscription_billing.revoke",
+  supportUpdate: "subscription_billing.support_update",
+  validate: "subscription_billing.validate",
+  view: "subscription_billing.view",
 } as const;
 
 export const SUBSCRIPTION_BILLING_TABS: SubscriptionBillingTab[] = [
@@ -58,6 +45,106 @@ export const SUBSCRIPTION_BILLING_TABS: SubscriptionBillingTab[] = [
   },
 ];
 
+// TODO(EPIC-6 institutes API): replace this dummy data with the backend tenants/institutes API.
+export const fallbackTenantsInstitutes: TenantInstituteSubscription[] = [
+  {
+    id: "tenant-institute-1",
+    assignedUser: {
+      email: "ananya.sharma@greenvalley.edu",
+      name: "Ananya Sharma",
+      phone: "+91 98765 43210",
+    },
+    billingEmail: "billing@greenvalley.edu",
+    city: "Nagpur",
+    instituteId: "green-valley-school",
+    instituteName: "Green Valley School",
+    instituteSubtype: "CBSE",
+    instituteType: "School",
+    planName: "Trial",
+    registrationDate: "2020-03-15",
+    renewalDate: "2026-07-28",
+    signupProgress: "Completed",
+    state: "Maharashtra",
+    status: "trial",
+    tenantId: "green-valley-trust",
+    tenantName: "Green Valley Trust",
+    tenantType: "Green Valley Trust",
+    updatedAt: "2026-06-14T09:42:00",
+  },
+  {
+    id: "tenant-institute-2",
+    assignedUser: {
+      email: "rahul.mehra@xyzacademy.in",
+      name: "Rahul Mehra",
+      phone: "+91 99887 76655",
+    },
+    billingEmail: "admin@xyzacademy.in",
+    city: "Pune",
+    instituteId: "xyz-academy",
+    instituteName: "XYZ Academy",
+    instituteSubtype: "JEE",
+    instituteType: "Coaching",
+    planName: "Not Subscribed",
+    registrationDate: "2021-08-22",
+    renewalDate: null,
+    signupProgress: "3 of 10 Super Admins",
+    state: "Maharashtra",
+    status: "past_due",
+    tenantId: "xyz-education",
+    tenantName: "XYZ Education",
+    tenantType: "XYZ Education",
+    updatedAt: "2026-06-12T14:20:00",
+  },
+  {
+    id: "tenant-institute-3",
+    assignedUser: {
+      email: "meera.iyer@pqrcollege.ac.in",
+      name: "Meera Iyer",
+      phone: "+91 91234 56780",
+    },
+    billingEmail: "accounts@pqrcollege.ac.in",
+    city: "Bengaluru",
+    instituteId: "pqr-college",
+    instituteName: "PQR College",
+    instituteSubtype: "Engineering",
+    instituteType: "College",
+    planName: "Not Subscribed",
+    registrationDate: "2019-07-10",
+    renewalDate: null,
+    signupProgress: "8 of 10 Module Setup",
+    state: "Karnataka",
+    status: "past_due",
+    tenantId: "pqr-foundation",
+    tenantName: "PQR Foundation",
+    tenantType: "PQR Foundation",
+    updatedAt: "2026-06-10T16:05:00",
+  },
+  {
+    id: "tenant-institute-4",
+    assignedUser: {
+      email: "kavita.rao@jdcollege.edu",
+      name: "Kavita Rao",
+      phone: "+91 90000 11122",
+    },
+    billingEmail: "finance@jdcollege.edu",
+    city: "Mumbai",
+    instituteId: "jd-college",
+    instituteName: "JD College",
+    instituteSubtype: "Engineering",
+    instituteType: "College",
+    planName: "Enterprise",
+    registrationDate: "2018-11-05",
+    renewalDate: "2027-06-28",
+    signupProgress: "Completed",
+    state: "Maharashtra",
+    status: "active",
+    tenantId: "jd-education-group",
+    tenantName: "JD Education Group",
+    tenantType: "JD Education Group",
+    updatedAt: "2026-06-28T10:00:00",
+  },
+];
+
 export const SUBSCRIPTION_PLAN_STEP_ORDER: SubscriptionPlanStepId[] = [
   "plan-info",
   "pricing",
@@ -77,6 +164,77 @@ export const subscriptionBillingLabels = {
   save: "Save",
   saveAndContinue: "Save & Next",
 } as const;
+
+// Fallback used only when the signup-progress API does not return step-level rows.
+export const fallbackInstituteDetailSignupSteps: InstituteDetailSignupStep[] = [
+  { id: "basic-information", label: "Basic Information", status: "Completed" },
+  { id: "more-details", label: "More Details", status: "Completed" },
+  { id: "super-admins", label: "Super Admins", status: "Completed" },
+  { id: "logo-theme", label: "Logo and Theme", status: "Completed" },
+  { id: "physical-address", label: "Physical Address", status: "Completed" },
+  { id: "terms-conditions", label: "Terms & Conditions", status: "Pending" },
+  { id: "module-setup", label: "Module Setup", status: "Pending" },
+  { id: "free-trial", label: "Free Trial", status: "Pending" },
+];
+
+// Fallback used only when centralized audit/activity API data is unavailable.
+export const fallbackInstituteDetailActivity: InstituteDetailActivity[] = [
+  {
+    id: "activity-1",
+    title: "Subscription Activated",
+    time: "08 Nov 2025, 10:20 AM",
+    tone: "blue",
+  },
+  {
+    id: "activity-2",
+    title: "Agreement Uploaded",
+    time: "08 Nov 2025, 9:00 AM",
+    tone: "green",
+  },
+  {
+    id: "activity-3",
+    title: "Verification Approved",
+    time: "07 Nov 2025, 5:30 PM",
+    tone: "slate",
+  },
+  {
+    id: "activity-4",
+    title: "Trial Extended by 7 days",
+    time: "07 Nov 2025, 4:00 PM",
+    tone: "violet",
+  },
+];
+
+// TODO(EPIC-6 documents API): replace dummy documents with documents API.
+export const fallbackInstituteDetailDocuments: InstituteDetailDocument[] = [
+  {
+    date: "9/16/2026, 01:00 AM",
+    id: "agreement-one",
+    name: "Agreement-one.pdf",
+    size: "130 MB",
+    uploadedBy: "John Doe",
+  },
+  {
+    date: "9/16/2026, 02:00 AM",
+    id: "agreement-two",
+    name: "Agreement-two.pdf",
+    size: "130 MB",
+    uploadedBy: "John Doe",
+  },
+  {
+    date: "9/16/2026, 03:00 AM",
+    id: "agreement-four",
+    name: "Agreement-four.pdf",
+    size: "130 MB",
+    uploadedBy: "John Doe",
+  },
+];
+
+// TODO(EPIC-6 ToS API): replace dummy ToS list with accepted ToS API.
+export const fallbackInstituteDetailTos: InstituteDetailTos[] = [
+  { acceptedDate: "9/16/2024", id: "tos-2", title: "ToS v2.0", version: "v2.0" },
+  { acceptedDate: "9/16/2024", id: "tos-1", title: "ToS v1.0", version: "v1.0" },
+];
 
 export const subscriptionBillingHeaderTitles = {
   tenantsInstitutes: "Tenants & Institutes",
@@ -197,95 +355,6 @@ export const subscriptionPlanCurrencyByCountry = subscriptionPlanCountryCurrency
 
 export const subscriptionPlanOptionMetadata =
   '{"scope":"global","platform":"web","type":"read","critical":false}';
-
-export const defaultStorageOptions: SubscriptionPlanOption[] = [
-  {
-    id: "storage-15",
-    displayLabel: "15 GB (Included)",
-    extraPrice: "0",
-    isDefault: true,
-    metadata: subscriptionPlanOptionMetadata,
-    value: "15",
-  },
-  {
-    id: "storage-30",
-    displayLabel: "30 GB",
-    extraPrice: "1000",
-    isDefault: false,
-    metadata: subscriptionPlanOptionMetadata,
-    value: "30",
-  },
-  {
-    id: "storage-50",
-    displayLabel: "50 GB",
-    extraPrice: "2000",
-    isDefault: false,
-    metadata: subscriptionPlanOptionMetadata,
-    value: "50",
-  },
-  {
-    id: "storage-100",
-    displayLabel: "100 GB",
-    extraPrice: "3000",
-    isDefault: false,
-    metadata: subscriptionPlanOptionMetadata,
-    value: "100",
-  },
-];
-
-export const defaultUserLimitOptions: SubscriptionPlanOption[] = [
-  {
-    id: "user-1000",
-    displayLabel: "1000 People",
-    extraPrice: "0",
-    isDefault: true,
-    metadata: subscriptionPlanOptionMetadata,
-    value: "1000",
-  },
-  {
-    id: "user-2000",
-    displayLabel: "2000 People",
-    extraPrice: "1000",
-    isDefault: false,
-    metadata: subscriptionPlanOptionMetadata,
-    value: "2000",
-  },
-  {
-    id: "user-5000",
-    displayLabel: "5000 People",
-    extraPrice: "2000",
-    isDefault: false,
-    metadata: subscriptionPlanOptionMetadata,
-    value: "5000",
-  },
-];
-
-export const defaultAiCreditOptions: SubscriptionPlanOption[] = [
-  {
-    id: "ai-5000",
-    displayLabel: "5000 AI Credits",
-    extraPrice: "0",
-    isDefault: true,
-    metadata: subscriptionPlanOptionMetadata,
-    value: "5000",
-  },
-  {
-    id: "ai-10000",
-    displayLabel: "10000 AI Credits",
-    extraPrice: "1000",
-    isDefault: false,
-    metadata: subscriptionPlanOptionMetadata,
-    value: "10000",
-  },
-  {
-    id: "ai-25000",
-    displayLabel: "25000 AI Credits",
-    extraPrice: "2500",
-    isDefault: false,
-    metadata: subscriptionPlanOptionMetadata,
-    value: "25000",
-  },
-];
 
 export const defaultPlanFeatures: SubscriptionPlanFormValues["features"] = [
   { id: "feature-storage", label: "15 GB Storage" },

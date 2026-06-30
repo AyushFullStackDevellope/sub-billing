@@ -6,10 +6,7 @@ import type {
 } from "../types/subscriptionBilling.types";
 import {
   centsToInput,
-  defaultAiCreditOptions,
   defaultPlanFeatures,
-  defaultStorageOptions,
-  defaultUserLimitOptions,
   statusToForm,
   subscriptionBillingFormDefaults,
   subscriptionPlanCountryCurrencyOptions,
@@ -44,10 +41,10 @@ export const createSubscriptionPlanPricingOption = (): SubscriptionPlanPricingOp
 export const getInitialSubscriptionPlanValues = (
   plan?: SubscriptionPlan | null,
 ): SubscriptionPlanFormValues => ({
-  aiCreditOptions: plan?.aiCreditOptions ?? defaultAiCreditOptions,
+  aiCreditOptions: plan?.aiCreditOptions ?? [],
   billingCycle: "monthly",
   country: plan?.country ?? subscriptionPlanCountryCurrencyOptions[0].country,
-  currency: plan?.currency === "INR" ? "₹" : plan?.currency ?? "₹",
+  currency: plan?.currency === "INR" ? "₹" : (plan?.currency ?? "₹"),
   description: plan?.description ?? "",
   features:
     plan?.features?.map((feature, index) => ({
@@ -62,11 +59,11 @@ export const getInitialSubscriptionPlanValues = (
   pricingOptions: [],
   quarterlyPrice: centsToInput(plan?.quarterlyPriceCents) || "1190",
   status: plan ? statusToForm(plan.status) : subscriptionBillingFormDefaults.activeStatus,
-  storageOptions: plan?.storageOptions ?? defaultStorageOptions,
+  storageOptions: plan?.storageOptions ?? [],
   subtype: plan?.subtype ?? "",
   trialDays: plan?.trialDays ? String(plan.trialDays) : "15",
   trialEnabled: (plan?.trialDays ?? 15) > 0,
   type: plan?.type ?? "",
-  userLimitOptions: plan?.userLimitOptions ?? defaultUserLimitOptions,
+  userLimitOptions: plan?.userLimitOptions ?? [],
   yearlyPrice: centsToInput(plan?.yearlyPriceCents) || "4990",
 });

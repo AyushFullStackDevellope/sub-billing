@@ -1,9 +1,12 @@
 import React from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
+import { type ListingViewMode, useListingViewMode } from "../../../../components/listing";
+import { useAuth } from "../../../../context/AuthContext";
 import ConfirmationModal from "../../../../shared/components/ConfirmationModal";
 import { useAgreementKeys } from "../hooks/useAgreementKeys";
 import { useCouponCodes } from "../hooks/useCouponCodes";
+import { useInstituteDetail } from "../hooks/useInstituteDetail";
 import { useSubscriptionBilling } from "../hooks/useSubscriptionBilling";
 import { useSubscriptionPlans } from "../hooks/useSubscriptionPlans";
 import { useTenantsInstitutes } from "../hooks/useTenantsInstitutes";
@@ -21,10 +24,12 @@ import type {
 import {
   SUBSCRIPTION_BILLING_TABS,
   subscriptionBillingListHeaderConfig,
+  subscriptionBillingPermissions,
 } from "../utils/subscriptionBilling.constants";
 import { CreateSubscriptionBilling, SubscriptionPlanCreate } from "./create";
 import { AgreementKeyFormModal } from "./create/agreement-key";
 import { CouponCodeFormModal } from "./create/coupon-code";
+import { InstituteDetailPage } from "./details";
 import {
   AgreementKeysList,
   CouponCodesList,
@@ -42,9 +47,13 @@ type PendingDeleteItem =
 const isSubscriptionBillingTabId = (value: unknown): value is SubscriptionBillingTabId =>
   typeof value === "string" && SUBSCRIPTION_BILLING_TABS.some((tab) => tab.id === value);
 
+const viewModeOrder: ListingViewMode[] = ["table", "card", "compact"];
+
 const SubscriptionBillingPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { instituteId, tenantId } = useParams<{ instituteId: string; tenantId: string }>();
+  const { hasPermission } = useAuth();
   const routeState = location.state as { subscriptionBillingTab?: unknown } | null;
   const initialTab = isSubscriptionBillingTabId(routeState?.subscriptionBillingTab)
     ? routeState.subscriptionBillingTab
@@ -54,6 +63,9 @@ const SubscriptionBillingPage: React.FC = () => {
   const subscriptionPlans = useSubscriptionPlans();
   const couponCodes = useCouponCodes();
   const agreementKeys = useAgreementKeys();
+  const [viewMode, setViewMode] = React.useState<ListingViewMode>("table");
+  const responsiveViewMode = useListingViewMode();
+  const effectiveViewMode = responsiveViewMode === "table" ? viewMode : responsiveViewMode;
   const [isCreateModalOpen, setIsCreateModalOpen] = React.useState(false);
   const [couponModalMode, setCouponModalMode] =
     React.useState<SubscriptionBillingModalMode>("create");
@@ -66,11 +78,24 @@ const SubscriptionBillingPage: React.FC = () => {
   const [selectedSubscriptionPlan, setSelectedSubscriptionPlan] =
     React.useState<SubscriptionPlan | null>(null);
   const [pendingDelete, setPendingDelete] = React.useState<PendingDeleteItem | null>(null);
+  const instituteDetail = useInstituteDetail(tenantId, instituteId, tenantsInstitutes.items);
+  const canCreate = hasPermission(subscriptionBillingPermissions.create);
+  const canDelete = hasPermission(subscriptionBillingPermissions.delete);
+  const canEdit = hasPermission(subscriptionBillingPermissions.edit);
+  const canRevoke = hasPermission(subscriptionBillingPermissions.revoke);
+  const canSupportUpdate = hasPermission(subscriptionBillingPermissions.supportUpdate);
 
   const dynamicPlanOptions = React.useMemo(
     () => subscriptionPlans.items.map((plan) => ({ label: plan.name, value: plan.name })),
     [subscriptionPlans.items],
   );
+
+  const handleCycleViewMode = React.useCallback(() => {
+    setViewMode((current) => {
+      const index = viewModeOrder.indexOf(current);
+      return viewModeOrder[(index + 1) % viewModeOrder.length];
+    });
+  }, []);
 
   const openCouponModal = React.useCallback(
     (mode: SubscriptionBillingModalMode, couponCode: CouponCode | null = null) => {
@@ -101,27 +126,35 @@ const SubscriptionBillingPage: React.FC = () => {
   }, [billing]);
 
   const handleCouponSubmit = React.useCallback(
-    (values: CouponCodeFormValues, id?: string) => {
-      if (couponModalMode === "edit" && id) {
-        couponCodes.updateCouponCode(id, values);
-      } else {
-        couponCodes.addCouponCode(values);
-      }
+    async (values: CouponCodeFormValues, id?: string) => {
+      try {
+        if (couponModalMode === "edit" && id) {
+          await couponCodes.updateCouponCode(id, values);
+        } else {
+          await couponCodes.addCouponCode(values);
+        }
 
-      closeCouponModal();
+        closeCouponModal();
+      } catch {
+        // Toast is handled in the hook; keep the modal open so the user can correct inputs.
+      }
     },
     [closeCouponModal, couponCodes, couponModalMode],
   );
 
   const handleAgreementKeySubmit = React.useCallback(
-    (values: AgreementKeyFormValues, id?: string) => {
-      if (agreementModalMode === "edit" && id) {
-        agreementKeys.updateAgreementKey(id, values);
-      } else {
-        agreementKeys.addAgreementKey(values);
-      }
+    async (values: AgreementKeyFormValues, id?: string) => {
+      try {
+        if (agreementModalMode === "edit" && id) {
+          await agreementKeys.updateAgreementKey(id, values);
+        } else {
+          await agreementKeys.addAgreementKey(values);
+        }
 
-      closeAgreementKeyModal();
+        closeAgreementKeyModal();
+      } catch {
+        // Toast is handled in the hook; keep the modal open so the user can correct inputs.
+      }
     },
     [agreementKeys, agreementModalMode, closeAgreementKeyModal],
   );
@@ -163,24 +196,28 @@ const SubscriptionBillingPage: React.FC = () => {
     setPendingDelete(null);
   }, []);
 
-  const confirmDelete = React.useCallback(() => {
+  const confirmDelete = React.useCallback(async () => {
     if (!pendingDelete) {
       return;
     }
 
-    if (pendingDelete.type === "subscription-plan") {
-      subscriptionPlans.deleteSubscriptionPlan(pendingDelete.id);
-    }
+    try {
+      if (pendingDelete.type === "subscription-plan") {
+        await subscriptionPlans.deleteSubscriptionPlan(pendingDelete.id);
+      }
 
-    if (pendingDelete.type === "coupon-code") {
-      couponCodes.deleteCouponCode(pendingDelete.id);
-    }
+      if (pendingDelete.type === "coupon-code") {
+        await couponCodes.deleteCouponCode(pendingDelete.id);
+      }
 
-    if (pendingDelete.type === "agreement-key") {
-      agreementKeys.deleteAgreementKey(pendingDelete.id);
-    }
+      if (pendingDelete.type === "agreement-key") {
+        await agreementKeys.deleteAgreementKey(pendingDelete.id);
+      }
 
-    setPendingDelete(null);
+      setPendingDelete(null);
+    } catch {
+      // Toast is handled in the hook; keep confirmation open so the user can retry.
+    }
   }, [agreementKeys, couponCodes, pendingDelete, subscriptionPlans]);
 
   const activeListState = React.useMemo(() => {
@@ -267,13 +304,29 @@ const SubscriptionBillingPage: React.FC = () => {
     );
   }
 
+  if (tenantId && instituteId) {
+    return (
+      <InstituteDetailPage
+        data={instituteDetail.data}
+        isLoading={instituteDetail.isLoading}
+        onBack={() =>
+          navigate("/admin/subscription-billing", {
+            state: { subscriptionBillingTab: "tenants-institutes" },
+          })
+        }
+      />
+    );
+  }
+
   return (
     <section className={styles.page}>
       <div className={styles.shell}>
-        {/* TODO(EPIC-6 permissions): Wrap header/create triggers with PermissionGuard / check authContext */}
         <SubscriptionBillingHeader
+          canCreate={canCreate}
           currentCount={activeListState.currentCount}
+          effectiveViewMode={effectiveViewMode}
           onCreate={() => setIsCreateModalOpen(true)}
+          onCycleViewMode={handleCycleViewMode}
           placeholder={activeListState.placeholder}
           searchQuery={activeListState.searchQuery}
           setSearchQuery={activeListState.setSearchQuery}
@@ -288,16 +341,31 @@ const SubscriptionBillingPage: React.FC = () => {
 
         {billing.activeTab === "tenants-institutes" ? (
           <TenantsInstitutesList
+            canAssignUser={canSupportUpdate}
             isLoading={tenantsInstitutes.isLoading}
             items={tenantsInstitutes.filteredItems}
+            viewMode={effectiveViewMode}
+            onAssignUser={(item, assignedUser) =>
+              tenantsInstitutes.assignUser(item.id, assignedUser)
+            }
+            onView={(item) =>
+              navigate(
+                `/admin/subscription-billing/institutes/${encodeURIComponent(
+                  item.tenantId,
+                )}/${encodeURIComponent(item.instituteId)}`,
+              )
+            }
           />
         ) : null}
 
-        {/* TODO(EPIC-6 permissions): Integrate PermissionGuard to restrict edit/delete options in plans list */}
         {billing.activeTab === "subscription-plans" ? (
           <SubscriptionPlansList
+            canCreate={canCreate}
+            canDelete={canDelete}
+            canEdit={canEdit}
             isLoading={subscriptionPlans.isLoading}
             items={subscriptionPlans.filteredItems}
+            viewMode={effectiveViewMode}
             onCreate={() => openSubscriptionPlanCreate("create")}
             onDelete={(plan) =>
               setPendingDelete({
@@ -311,11 +379,14 @@ const SubscriptionBillingPage: React.FC = () => {
           />
         ) : null}
 
-        {/* TODO(EPIC-6 permissions): Integrate PermissionGuard to restrict edit/delete options in coupons list */}
         {billing.activeTab === "coupon-codes" ? (
           <CouponCodesList
+            canCreate={canCreate}
+            canDelete={canDelete}
+            canEdit={canEdit}
             isLoading={couponCodes.isLoading}
             items={couponCodes.filteredItems}
+            viewMode={effectiveViewMode}
             onCreate={() => openCouponModal("create")}
             onDelete={(couponCode) =>
               setPendingDelete({
@@ -329,11 +400,15 @@ const SubscriptionBillingPage: React.FC = () => {
           />
         ) : null}
 
-        {/* TODO(EPIC-6 permissions): Integrate PermissionGuard to restrict edit/delete/revoke options in agreement keys list */}
         {billing.activeTab === "agreement-keys" ? (
           <AgreementKeysList
+            canCreate={canCreate}
+            canDelete={canDelete}
+            canEdit={canEdit}
+            canRevoke={canRevoke}
             isLoading={agreementKeys.isLoading}
             items={agreementKeys.filteredItems}
+            viewMode={effectiveViewMode}
             onCreate={() => openAgreementKeyModal("create")}
             onDelete={(agreementKey) =>
               setPendingDelete({
@@ -376,7 +451,7 @@ const SubscriptionBillingPage: React.FC = () => {
         <ConfirmationModal
           open={Boolean(pendingDelete)}
           title="Delete item"
-          description={`Are you sure you want to delete ${pendingDelete?.label ?? "this item"}? This action only removes the local item until backend delete is connected.`}
+          description={`Are you sure you want to delete ${pendingDelete?.label ?? "this item"}?`}
           confirmLabel="Delete"
           onClose={closeDeleteConfirmation}
           onConfirm={confirmDelete}

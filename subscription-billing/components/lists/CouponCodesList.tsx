@@ -2,15 +2,21 @@ import { Plus } from "lucide-react";
 import React from "react";
 
 import { Text } from "../../../../../components/common";
-import Listing from "../../../../../components/listing";
+import Listing, { type ListingViewMode } from "../../../../../components/listing";
 import { useCouponCodesListing } from "../../hooks";
 import styles from "../../styles/SubscriptionBilling.module.css";
 import type { CouponCode } from "../../types/subscriptionBilling.types";
 import { subscriptionBillingLabels } from "../../utils";
+import { CouponCodeCardBody, CouponCodeCardFooter, CouponCodeCardHeader } from "./card";
+import { CouponCodeCompactContent } from "./compact";
 
 interface CouponCodesListProps {
+  canCreate?: boolean;
+  canDelete?: boolean;
+  canEdit?: boolean;
   isLoading: boolean;
   items: CouponCode[];
+  viewMode: ListingViewMode;
   onCreate: () => void;
   onDelete: (item: CouponCode) => void;
   onEdit: (item: CouponCode) => void;
@@ -18,14 +24,24 @@ interface CouponCodesListProps {
 }
 
 const CouponCodesList: React.FC<CouponCodesListProps> = ({
+  canCreate = true,
+  canDelete = true,
+  canEdit = true,
   isLoading,
   items,
+  viewMode,
   onCreate,
   onDelete,
   onEdit,
   onView,
 }) => {
-  const { actions, columns } = useCouponCodesListing({ onDelete, onEdit, onView });
+  const { actions, columns } = useCouponCodesListing({
+    canDelete,
+    canEdit,
+    onDelete,
+    onEdit,
+    onView,
+  });
 
   if (isLoading) {
     return (
@@ -41,7 +57,7 @@ const CouponCodesList: React.FC<CouponCodesListProps> = ({
     <Listing
       items={items}
       getItemId={(item) => item.id}
-      viewMode="table"
+      viewMode={viewMode}
       table={{
         columns,
         actions,
@@ -49,24 +65,28 @@ const CouponCodesList: React.FC<CouponCodesListProps> = ({
         actionsMenuLabel: "More coupon actions",
       }}
       card={{
-        renderHeader: (item) => <Text isBold>{item.code}</Text>,
-        renderBody: (item) => <Text>{item.discountLabel}</Text>,
+        renderHeader: (item) => <CouponCodeCardHeader item={item} />,
+        renderBody: (item) => <CouponCodeCardBody item={item} />,
+        renderFooter: (item) => (
+          <CouponCodeCardFooter actions={actions} item={item} menuLabel="More coupon actions" />
+        ),
       }}
       compact={{
         renderContent: (item) => (
-          <div className={styles.compactListingPreview}>
-            <Text isBold>{item.code}</Text>
-            <Text>{item.status}</Text>
-          </div>
+          <CouponCodeCompactContent actions={actions} item={item} menuLabel="More coupon actions" />
         ),
       }}
       pagination={{ pageSize: 8, showSummary: true }}
       emptyState={{
         title: "No coupon codes found",
         subtitle: "Create coupon codes to manage discounts and promotional offers.",
-        buttonLabel: "Create Coupon Code",
-        buttonIcon: <Plus size={16} />,
-        onButtonClick: onCreate,
+        ...(canCreate
+          ? {
+              buttonIcon: <Plus size={16} />,
+              buttonLabel: "Create Coupon Code",
+              onButtonClick: onCreate,
+            }
+          : {}),
       }}
     />
   );

@@ -2,15 +2,25 @@ import { Plus } from "lucide-react";
 import React from "react";
 
 import { Text } from "../../../../../components/common";
-import Listing from "../../../../../components/listing";
+import Listing, { type ListingViewMode } from "../../../../../components/listing";
 import { useSubscriptionPlansListing } from "../../hooks";
 import styles from "../../styles/SubscriptionBilling.module.css";
 import type { SubscriptionPlan } from "../../types/subscriptionBilling.types";
 import { subscriptionBillingLabels } from "../../utils";
+import {
+  SubscriptionPlanCardBody,
+  SubscriptionPlanCardFooter,
+  SubscriptionPlanCardHeader,
+} from "./card";
+import { SubscriptionPlanCompactContent } from "./compact";
 
 interface SubscriptionPlansListProps {
+  canCreate?: boolean;
+  canDelete?: boolean;
+  canEdit?: boolean;
   isLoading: boolean;
   items: SubscriptionPlan[];
+  viewMode: ListingViewMode;
   onCreate: () => void;
   onDelete: (item: SubscriptionPlan) => void;
   onEdit: (item: SubscriptionPlan) => void;
@@ -18,14 +28,24 @@ interface SubscriptionPlansListProps {
 }
 
 const SubscriptionPlansList: React.FC<SubscriptionPlansListProps> = ({
+  canCreate = true,
+  canDelete = true,
+  canEdit = true,
   isLoading,
   items,
+  viewMode,
   onCreate,
   onDelete,
   onEdit,
   onView,
 }) => {
-  const { actions, columns } = useSubscriptionPlansListing({ onDelete, onEdit, onView });
+  const { actions, columns } = useSubscriptionPlansListing({
+    canDelete,
+    canEdit,
+    onDelete,
+    onEdit,
+    onView,
+  });
 
   if (isLoading) {
     return (
@@ -41,7 +61,7 @@ const SubscriptionPlansList: React.FC<SubscriptionPlansListProps> = ({
     <Listing
       items={items}
       getItemId={(item) => item.id}
-      viewMode="table"
+      viewMode={viewMode}
       table={{
         columns,
         actions,
@@ -49,24 +69,36 @@ const SubscriptionPlansList: React.FC<SubscriptionPlansListProps> = ({
         actionsMenuLabel: "More plan actions",
       }}
       card={{
-        renderHeader: (item) => <Text isBold>{item.name}</Text>,
-        renderBody: (item) => <Text>{item.subtype}</Text>,
+        renderHeader: (item) => <SubscriptionPlanCardHeader item={item} />,
+        renderBody: (item) => <SubscriptionPlanCardBody item={item} />,
+        renderFooter: (item) => (
+          <SubscriptionPlanCardFooter
+            actions={actions}
+            item={item}
+            menuLabel="More plan actions"
+          />
+        ),
       }}
       compact={{
         renderContent: (item) => (
-          <div className={styles.compactListingPreview}>
-            <Text isBold>{item.name}</Text>
-            <Text>{item.status}</Text>
-          </div>
+          <SubscriptionPlanCompactContent
+            actions={actions}
+            item={item}
+            menuLabel="More plan actions"
+          />
         ),
       }}
       pagination={{ pageSize: 8, showSummary: true }}
       emptyState={{
         title: "No subscription plans found",
         subtitle: "Create a subscription plan to configure pricing, limits, and feature access.",
-        buttonLabel: "Create Subscription Plan",
-        buttonIcon: <Plus size={16} />,
-        onButtonClick: onCreate,
+        ...(canCreate
+          ? {
+              buttonIcon: <Plus size={16} />,
+              buttonLabel: "Create Subscription Plan",
+              onButtonClick: onCreate,
+            }
+          : {}),
       }}
     />
   );

@@ -17,6 +17,9 @@ import {
 type BillingListItem = AgreementKey | CouponCode | SubscriptionPlan;
 
 interface UseSubscriptionBillingListingParams<TItem extends BillingListItem> {
+  canDelete?: boolean;
+  canEdit?: boolean;
+  canRevoke?: boolean;
   onDelete?: (item: TItem) => void;
   onEdit?: (item: TItem) => void;
   onRevoke?: (item: TItem) => void;
@@ -56,8 +59,8 @@ const statusChipProps = (value: string): Partial<ChipProps> => {
         }
       : tone === "danger"
         ? {
-            backgroundColor: "#ffe1e1",
-            color: "#f00000",
+            backgroundColor: "var(--status-danger-bg)",
+            color: "var(--status-danger-text)",
           }
         : {
             backgroundColor: "var(--status-neutral-bg)",
@@ -73,6 +76,8 @@ const statusChipProps = (value: string): Partial<ChipProps> => {
 const formatLimit = (value: number | null) => (value === null ? "-" : String(value).padStart(2, "0"));
 
 export const useSubscriptionPlansListing = ({
+  canDelete = true,
+  canEdit = true,
   onDelete,
   onEdit,
   onView,
@@ -152,21 +157,25 @@ export const useSubscriptionPlansListing = ({
       {
         id: "edit",
         label: "Edit",
+        hidden: () => !canEdit,
         onClick: onEdit ?? (() => undefined),
       },
       {
         id: "delete",
         label: "Delete",
+        hidden: () => !canDelete,
         onClick: onDelete ?? (() => undefined),
       },
     ],
-    [onDelete, onEdit, onView],
+    [canDelete, canEdit, onDelete, onEdit, onView],
   );
 
   return { actions, columns };
 };
 
 export const useCouponCodesListing = ({
+  canDelete = true,
+  canEdit = true,
   onDelete,
   onEdit,
   onView,
@@ -259,21 +268,26 @@ export const useCouponCodesListing = ({
       {
         id: "edit",
         label: "Edit",
+        hidden: () => !canEdit,
         onClick: onEdit ?? (() => undefined),
       },
       {
         id: "delete",
         label: "Delete",
+        hidden: () => !canDelete,
         onClick: onDelete ?? (() => undefined),
       },
     ],
-    [onDelete, onEdit, onView],
+    [canDelete, canEdit, onDelete, onEdit, onView],
   );
 
   return { actions, columns };
 };
 
 export const useAgreementKeysListing = ({
+  canDelete = true,
+  canEdit = true,
+  canRevoke = true,
   onDelete,
   onEdit,
   onRevoke,
@@ -289,11 +303,11 @@ export const useAgreementKeysListing = ({
         width: "minmax(180px, 1.15fr)",
       },
       {
-        key: "users",
-        header: "USERS",
+        key: "userLimit",
+        header: "USER LIMIT",
         type: "number",
-        getValue: (item) => item.userCount,
-        width: "minmax(100px, 0.6fr)",
+        getValue: (item) => item.userLimit,
+        width: "minmax(130px, 0.75fr)",
       },
       {
         key: "branches",
@@ -301,13 +315,6 @@ export const useAgreementKeysListing = ({
         type: "number",
         getValue: (item) => item.branchCount,
         width: "minmax(120px, 0.7fr)",
-      },
-      {
-        key: "peopleLimit",
-        header: "PEOPLE LIMIT",
-        type: "number",
-        getValue: (item) => item.peopleLimit,
-        width: "minmax(150px, 0.85fr)",
       },
       {
         key: "storageLimit",
@@ -360,21 +367,23 @@ export const useAgreementKeysListing = ({
       {
         id: "edit",
         label: "Edit",
+        hidden: () => !canEdit,
         onClick: onEdit ?? (() => undefined),
       },
       {
         id: "delete",
         label: "Delete",
+        hidden: () => !canDelete,
         onClick: onDelete ?? (() => undefined),
       },
       {
         id: "revoke",
         label: "Revoke",
-        hidden: (item) => item.status === "revoked",
+        hidden: (item) => !canRevoke || item.status === "revoked",
         onClick: onRevoke ?? (() => undefined),
       },
     ],
-    [onDelete, onEdit, onRevoke, onView],
+    [canDelete, canEdit, canRevoke, onDelete, onEdit, onRevoke, onView],
   );
 
   return { actions, columns };

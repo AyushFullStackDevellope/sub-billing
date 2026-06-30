@@ -7,6 +7,8 @@ import React from "react";
 
 import { Button, Text, TextInput } from "../../../../../../components/common";
 import { themeColors } from "../../../../../../theme";
+import { useModuleSetupOptions } from "../../../../modules/hooks";
+import { getCachedInstituteOptionDetails } from "../../../../modules/services";
 import styles from "../../../styles/SubscriptionBilling.module.css";
 import type {
   CouponCode,
@@ -15,8 +17,6 @@ import type {
 } from "../../../types/subscriptionBilling.types";
 import {
   couponCountryOptions,
-  couponSubtypeOptions,
-  couponTypeOptions,
   subscriptionBillingFormDefaults,
   subscriptionBillingLabels,
   subscriptionBillingStatusOptions,
@@ -136,6 +136,39 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
   const [validFrom, setValidFrom] = React.useState("");
   const [expiryDate, setExpiryDate] = React.useState("");
   const isReadOnly = mode === "view";
+  const { instituteSubtypeOptions, instituteTypeOptions } = useModuleSetupOptions();
+  const optionDetails = getCachedInstituteOptionDetails();
+  const normalizedType = type.trim().toLowerCase();
+  const selectedTypeValue =
+    instituteTypeOptions.find(
+      (option) =>
+        option.value === type ||
+        option.label === type ||
+        option.label.trim().toLowerCase() === normalizedType ||
+        optionDetails.typeIdByValue[option.value] === type,
+    )?.value ??
+    type;
+  const selectedTypeId =
+    optionDetails.typeIdByValue[selectedTypeValue] ||
+    optionDetails.typeIdByLabel[normalizedType] ||
+    type;
+  const filteredSubtypeOptions = selectedTypeId
+    ? instituteSubtypeOptions.filter(
+        (option) => optionDetails.subtypeTypeIdByValue[option.value] === selectedTypeId,
+      )
+    : instituteSubtypeOptions;
+  const subtypeOptions =
+    filteredSubtypeOptions.length > 0 ? filteredSubtypeOptions : instituteSubtypeOptions;
+  const normalizedSubtype = subType.trim().toLowerCase();
+  const selectedSubtypeValue =
+    subtypeOptions.find(
+      (option) =>
+        option.value === subType ||
+        option.label === subType ||
+        option.label.trim().toLowerCase() === normalizedSubtype ||
+        optionDetails.subtypeIdByValue[option.value] === subType,
+    )?.value ??
+    subType;
 
   React.useEffect(() => {
     const nextValues = getInitialValues(initialValue);
@@ -264,18 +297,21 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
           </div>
 
           <div className={styles.field}>
-            <FieldLabel>Type</FieldLabel>
+              <FieldLabel>Type</FieldLabel>
             <TextInput
               label=""
               className={styles.textInput}
-              value={type}
+              value={selectedTypeValue}
               select
               size="small"
               margin="none"
-              onChange={(event) => setType(event.target.value)}
+              onChange={(event) => {
+                setType(event.target.value);
+                setSubType("");
+              }}
               disabled={isReadOnly}
             >
-              {couponTypeOptions.map((option) => (
+              {instituteTypeOptions.map((option) => (
                 <MenuItem key={option.value || "empty"} value={option.value}>
                   {option.label}
                 </MenuItem>
@@ -284,18 +320,18 @@ const CouponCodeFormModal: React.FC<CouponCodeFormModalProps> = ({
           </div>
 
           <div className={styles.field}>
-            <FieldLabel>Sub Type</FieldLabel>
+              <FieldLabel>Sub Type</FieldLabel>
             <TextInput
               label=""
               className={styles.textInput}
-              value={subType}
+              value={selectedSubtypeValue}
               select
               size="small"
               margin="none"
               onChange={(event) => setSubType(event.target.value)}
               disabled={isReadOnly}
             >
-              {couponSubtypeOptions.map((option) => (
+              {subtypeOptions.map((option) => (
                 <MenuItem key={option.value || "empty"} value={option.value}>
                   {option.label}
                 </MenuItem>

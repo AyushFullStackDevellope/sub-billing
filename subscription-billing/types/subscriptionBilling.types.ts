@@ -43,12 +43,82 @@ export interface SubscriptionBillingTab {
 
 export interface TenantInstituteSubscription {
   id: string;
+  assignedUser: {
+    email: string;
+    name: string;
+    phone: string;
+  };
+  city?: string;
+  instituteId: string;
+  instituteSubtype: string;
+  instituteType: string;
   tenantName: string;
+  tenantId: string;
+  tenantType: string;
   instituteName: string;
   planName: string;
+  registrationDate?: string | null;
+  signupProgress: string;
+  state?: string;
   status: SubscriptionStatus;
   renewalDate: string | null;
   billingEmail: string;
+  updatedAt?: string | null;
+}
+
+export interface InstituteDetailActivity {
+  id: string;
+  time: string;
+  title: string;
+  tone: "blue" | "green" | "slate" | "violet";
+}
+
+export interface InstituteDetailDocument {
+  date: string;
+  id: string;
+  name: string;
+  size: string;
+  uploadedBy: string;
+}
+
+export interface InstituteDetailSignupStep {
+  id: string;
+  label: string;
+  status: "Completed" | "In Progress" | "Pending";
+}
+
+export interface InstituteDetailSubscription {
+  amount: string;
+  cycle: string;
+  id: string;
+  label: "Current Plan" | "Last Plan";
+  planName: string;
+}
+
+export interface InstituteDetailTos {
+  acceptedDate: string;
+  id: string;
+  title: string;
+  version: string;
+}
+
+export interface InstituteDetailAssignedUser {
+  email: string;
+  id: string;
+  name: string;
+  phone: string;
+  role: string;
+}
+
+export interface InstituteDetailData {
+  activity: InstituteDetailActivity[];
+  assignedUsers: InstituteDetailAssignedUser[];
+  documents: InstituteDetailDocument[];
+  institute: TenantInstituteSubscription;
+  signupSteps: InstituteDetailSignupStep[];
+  subscriptions: InstituteDetailSubscription[];
+  tos: InstituteDetailTos[];
+  verificationLabel: string;
 }
 
 export interface SubscriptionPlan {
@@ -110,9 +180,8 @@ export interface AgreementKey {
   status: AgreementKeyStatus;
   issuedAt: string | null;
   expiresAt: string | null;
-  userCount: number;
+  userLimit: number;
   branchCount: number;
-  peopleLimit: number;
   storageLimitLabel: string;
 }
 
@@ -180,8 +249,7 @@ export interface AgreementKeyFormValues {
   expiresAt: string;
   issuedAt: string;
   keyName: string;
-  peopleLimit: string;
   status: "Active" | "Inactive";
   storageLimitLabel: string;
-  userCount: string;
+  userLimit: string;
 }

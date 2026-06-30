@@ -1,4 +1,5 @@
 export * from "./create";
+export * from "./details";
 export * from "./lists";
 export { default as SubscriptionBillingHeader } from "./SubscriptionBillingHeader";
 export { default } from "./SubscriptionBillingPage";

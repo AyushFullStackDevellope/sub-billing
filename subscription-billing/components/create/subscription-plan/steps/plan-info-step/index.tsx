@@ -2,6 +2,8 @@ import MenuItem from "@mui/material/MenuItem";
 import React from "react";
 
 import { TextInput } from "../../../../../../../../components/common";
+import { useModuleSetupOptions } from "../../../../../../modules/hooks";
+import { getCachedInstituteOptionDetails } from "../../../../../../modules/services";
 import moduleStyles from "../../../../../../modules/styles/ModuleForm.module.css";
 import styles from "../../../../../styles/SubscriptionBilling.module.css";
 import type { SubscriptionPlanFormValues } from "../../../../../types/subscriptionBilling.types";
@@ -9,8 +11,6 @@ import type { SubscriptionPlanFormController } from "../../../../../types/subscr
 import {
   subscriptionBillingStatusOptions,
   subscriptionPlanInfoPlaceholders,
-  subscriptionPlanInstituteTypeOptions,
-  subscriptionPlanSubtypeOptions,
   toPlanCode,
 } from "../../../../../utils";
 import { FieldLabel, StepLayout } from "../../shared";
@@ -21,6 +21,37 @@ interface PlanInfoStepProps {
 
 const PlanInfoStep: React.FC<PlanInfoStepProps> = ({ controller }) => {
   const { isReadOnly, planCodeExists, updateField, values } = controller;
+  const { instituteSubtypeOptions, instituteTypeOptions } = useModuleSetupOptions();
+  const optionDetails = getCachedInstituteOptionDetails();
+  const normalizedType = values.type.trim().toLowerCase();
+  const selectedTypeValue =
+    instituteTypeOptions.find(
+      (option) =>
+        option.value === values.type ||
+        option.label === values.type ||
+        option.label.trim().toLowerCase() === normalizedType ||
+        optionDetails.typeIdByValue[option.value] === values.type,
+    )?.value ?? values.type;
+  const selectedTypeId =
+    optionDetails.typeIdByValue[selectedTypeValue] ||
+    optionDetails.typeIdByLabel[normalizedType] ||
+    (values.type ? values.type : "");
+  const filteredSubtypeOptions = selectedTypeId
+    ? instituteSubtypeOptions.filter(
+        (option) => optionDetails.subtypeTypeIdByValue[option.value] === selectedTypeId,
+      )
+    : instituteSubtypeOptions;
+  const subtypeOptions =
+    filteredSubtypeOptions.length > 0 ? filteredSubtypeOptions : instituteSubtypeOptions;
+  const normalizedSubtype = values.subtype.trim().toLowerCase();
+  const selectedSubtypeValue =
+    subtypeOptions.find(
+      (option) =>
+        option.value === values.subtype ||
+        option.label === values.subtype ||
+        option.label.trim().toLowerCase() === normalizedSubtype ||
+        optionDetails.subtypeIdByValue[option.value] === values.subtype,
+    )?.value ?? values.subtype;
 
   return (
     <StepLayout title="Plan Info" subtitle="Basic plan details and status">
@@ -70,13 +101,16 @@ const PlanInfoStep: React.FC<PlanInfoStepProps> = ({ controller }) => {
             label=""
             className={moduleStyles.textInput}
             select
-            value={values.type}
+            value={selectedTypeValue}
             size="small"
             margin="none"
             disabled={isReadOnly}
-            onChange={(event) => updateField("type", event.target.value)}
+            onChange={(event) => {
+              updateField("type", event.target.value);
+              updateField("subtype", "");
+            }}
           >
-            {subscriptionPlanInstituteTypeOptions.map((option) => (
+            {instituteTypeOptions.map((option) => (
               <MenuItem key={option.value || "empty"} value={option.value}>
                 {option.label}
               </MenuItem>
@@ -89,13 +123,13 @@ const PlanInfoStep: React.FC<PlanInfoStepProps> = ({ controller }) => {
             label=""
             className={moduleStyles.textInput}
             select
-            value={values.subtype}
+            value={selectedSubtypeValue}
             size="small"
             margin="none"
             disabled={isReadOnly}
             onChange={(event) => updateField("subtype", event.target.value)}
           >
-            {subscriptionPlanSubtypeOptions.map((option) => (
+            {subtypeOptions.map((option) => (
               <MenuItem key={option.value || "empty"} value={option.value}>
                 {option.label}
               </MenuItem>

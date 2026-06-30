@@ -1,5 +1,6 @@
 import React from "react";
 
+import { err, success } from "../../../../utils/toastHelper";
 import {
   createCouponCodeRequest,
   deleteCouponCodeRequest,
@@ -9,36 +10,30 @@ import {
 import type { CouponCode, CouponCodeFormValues } from "../types/subscriptionBilling.types";
 import { matchesSearch } from "../utils/subscriptionBilling.transforms";
 
-let localCouponCodeItems: CouponCode[] = [];
+const getErrorMessage = (error: unknown) =>
+  error instanceof Error ? error.message : "Coupon code action failed.";
 
 export const useCouponCodes = () => {
   const [items, setItems] = React.useState<CouponCode[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [searchQuery, setSearchQuery] = React.useState("");
 
-  React.useEffect(() => {
-    const fetchCouponCodes = async () => {
-      setIsLoading(true);
+  const fetchCouponCodes = React.useCallback(async () => {
+    setIsLoading(true);
 
-      try {
-        if (localCouponCodeItems.length > 0) {
-          setItems(localCouponCodeItems);
-          return;
-        }
-
-        const couponCodes = await listCouponCodesRequest();
-        localCouponCodeItems = couponCodes;
-        setItems(couponCodes);
-      } catch (error) {
-        console.error("Failed to fetch coupon codes:", error);
-        setItems([]);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    void fetchCouponCodes();
+    try {
+      setItems(await listCouponCodesRequest({ limit: 100, page: 1 }));
+    } catch (error) {
+      err(getErrorMessage(error));
+      setItems([]);
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
+
+  React.useEffect(() => {
+    void fetchCouponCodes();
+  }, [fetchCouponCodes]);
 
   const filteredItems = React.useMemo(
     () =>
@@ -60,77 +55,44 @@ export const useCouponCodes = () => {
     [items, searchQuery],
   );
 
-  const mapFormValuesToCoupon = React.useCallback(
-    (values: CouponCodeFormValues, existing?: CouponCode): CouponCode => ({
-      id: existing?.id ?? `coupon-${Date.now()}`,
-      code: values.code.trim(),
-      country: values.country,
-      discountLabel: values.discountLabel.trim(),
-      maxLimit: values.maxLimit.trim() ? Number(values.maxLimit) : null,
-      planName: values.planName,
-      status: values.status.toLowerCase() as CouponCode["status"],
-      subtype: values.subtype,
-      type: values.type,
-      validFrom: values.validFrom || null,
-      validUntil: values.validUntil || null,
-    }),
-    [],
-  );
-
   const addCouponCode = React.useCallback(
     async (values: CouponCodeFormValues) => {
-      const nextCouponCode = mapFormValuesToCoupon(values);
-
       try {
-        // TODO(EPIC-6 backend): Use the returned coupon from the API response instead of locally mapped coupon.
         await createCouponCodeRequest(values);
+        success("Coupon code created successfully.");
+        await fetchCouponCodes();
       } catch (error) {
-        console.error("Failed to create coupon code via API, using local fallback:", error);
+        err(getErrorMessage(error));
+        throw error;
       }
-
-      // TODO(EPIC-6 backend): Remove local fallback once backend create is confirmed working.
-      setItems((currentItems) => [nextCouponCode, ...currentItems]);
-      localCouponCodeItems = [nextCouponCode, ...localCouponCodeItems];
     },
-    [mapFormValuesToCoupon],
+    [fetchCouponCodes],
   );
 
   const updateCouponCode = React.useCallback(
     async (id: string, values: CouponCodeFormValues) => {
       try {
-        // TODO(EPIC-6 backend): Use the returned coupon from the API response instead of locally mapped coupon.
         await updateCouponCodeRequest(id, values);
+        success("Coupon code updated successfully.");
+        await fetchCouponCodes();
       } catch (error) {
-        console.error("Failed to update coupon code via API, using local fallback:", error);
+        err(getErrorMessage(error));
+        throw error;
       }
-
-      // TODO(EPIC-6 backend): Remove local fallback once backend update is confirmed working.
-      setItems((currentItems) => {
-        const nextItems = currentItems.map((item) =>
-          item.id === id ? mapFormValuesToCoupon(values, item) : item,
-        );
-        localCouponCodeItems = nextItems;
-        return nextItems;
-      });
     },
-    [mapFormValuesToCoupon],
+    [fetchCouponCodes],
   );
 
   const deleteCouponCode = React.useCallback(async (id: string) => {
     try {
-      // TODO(EPIC-6 backend): Replace with backend delete/archive API confirmation.
-      await deleteCouponCodeRequest(id);
+      await deleteCouponCodeRequest(id, "Archived from Subscription Billing.");
+      success("Coupon code deleted successfully.");
+      await fetchCouponCodes();
     } catch (error) {
-      console.error("Failed to delete coupon code via API, using local fallback:", error);
+      err(getErrorMessage(error));
+      throw error;
     }
-
-    // TODO(EPIC-6 backend): Remove local fallback once backend delete is confirmed working.
-    setItems((currentItems) => {
-      const nextItems = currentItems.filter((item) => item.id !== id);
-      localCouponCodeItems = nextItems;
-      return nextItems;
-    });
-  }, []);
+  }, [fetchCouponCodes]);
 
   return {
     addCouponCode,
