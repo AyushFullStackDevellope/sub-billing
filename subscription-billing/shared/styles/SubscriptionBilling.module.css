@@ -1,0 +1,1344 @@
+.page {
+  display: grid;
+  height: calc(100dvh - 88px);
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px;
+  background: var(--admin-page-bg);
+}
+
+.shell {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.planCreateStandalone {
+  display: grid;
+  height: 100vh;
+  padding: 16px;
+  overflow: hidden;
+  background: var(--admin-page-bg);
+}
+
+.planCreateStandalone .shell {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.planCreateShell {
+  height: 100%;
+  min-height: 0;
+}
+
+.planCreateLayout {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.planCreateSidebar,
+.planCreateContent {
+  height: 100%;
+  min-height: 0;
+}
+
+.planCreateSidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+
+.planCreateContent {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.planStepPanel {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.planStepHeader {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--raw-rgba-23-59-105-0-08);
+}
+
+.planStepTitle {
+  color: var(--raw-173b69);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.planSectionSubtitle {
+  color: var(--raw-6b84a5);
+  font-size: 0.88rem;
+}
+
+.panel {
+  background: var(--panel-bg);
+  box-shadow: var(--panel-shadow);
+  border-radius: 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: var(--surface-control-bg-soft);
+}
+
+.tabButton {
+  min-width: max-content;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--surface-control-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabButtonActive {
+  border-color: var(--action-primary-bg);
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+.panelHeader {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.panelTitle {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.panelActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search {
+  width: min(100%, 340px);
+}
+
+.rows {
+  display: grid;
+  gap: 10px;
+}
+
+.row,
+.loadingState {
+  border: 1px solid var(--surface-control-border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.3fr) minmax(150px, 1fr) minmax(120px, 0.7fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+}
+
+.rowMeta {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rowValue {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tenantNameCell {
+  display: block;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.statusBadge {
+  min-width: 92px;
+  height: 28px;
+  border-radius: 999px;
+  border: 0;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.statusBadge.statusBadgeActive {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.statusBadge.statusBadgeDanger {
+  background: var(--error-bg);
+  color: var(--danger);
+}
+
+.statusBadge.statusBadgeWarning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.statusBadge.statusBadgeNeutral {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-text);
+}
+
+.billingCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.billingCardIdentity,
+.billingCompactIdentity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.billingCardIdentity {
+  flex: 1 1 auto;
+}
+
+.billingAvatar,
+.billingCompactAvatar {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid var(--raw-rgba-255-255-255-0-16);
+  border-radius: 999px;
+  background: var(--raw-rgba-255-255-255-0-16);
+  color: var(--raw-ffffff);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.billingCardMeta,
+.billingCompactMeta {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.billingCardTitle,
+.billingCardSubtitle {
+  color: var(--raw-ffffff);
+}
+
+.billingCardSubtitle {
+  opacity: 0.9;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.billingCardStatus,
+.billingCompactPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.billingCardStatus {
+  flex-shrink: 0;
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.cardInfoGrid {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cardInfoGroup {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cardInfoLabel {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+.cardInfoValue {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.billingCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+}
+
+.billingCompactContent {
+  display: grid;
+  gap: 16px;
+}
+
+.billingCompactTopRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.billingCompactBottomRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.billingCompactPill {
+  background: var(--raw-rgba-255-255-255-0-16);
+  color: var(--raw-ffffff);
+}
+
+.loadingState {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 24px;
+  text-align: center;
+}
+
+.dialogBody,
+.drawerBody {
+  display: grid;
+  gap: 16px;
+  padding: 20px 24px 24px;
+}
+
+.placeholderBox {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px dashed var(--surface-control-border-strong);
+  border-radius: 12px;
+  background: var(--surface-control-bg-soft);
+}
+
+.dialogPaper {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.billingFormDialogPaper:global(.MuiDialog-paper) {
+  width: min(760px, calc(100vw - 40px));
+  max-width: min(760px, calc(100vw - 40px));
+}
+
+.createDialogPaper {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 92px;
+  padding: 18px 28px;
+  background: var(--raw-17594d);
+}
+
+.dialogSubtitle {
+  display: block;
+  margin-top: 6px;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.dialogCloseButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--raw-ffffff);
+  cursor: pointer;
+}
+
+.dialogContent {
+  padding: 26px 28px 20px;
+  max-height: min(72vh, 650px);
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.createDialogContent {
+  padding: 0;
+  background: var(--surface);
+}
+
+.dialogGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 26px;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.fieldLabel {
+  color: var(--raw-173b69);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.required {
+  color: var(--raw-ef4444);
+  margin-left: 2px;
+}
+
+.textInput :global(.MuiOutlinedInput-root) {
+  min-height: 42px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.textInput :global(.MuiInputLabel-root) {
+  display: none;
+}
+
+.textInput :global(.MuiOutlinedInput-input) {
+  padding: 10px 12px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--raw-173b69);
+}
+
+.textInput :global(.MuiSelect-select) {
+  display: flex;
+  align-items: center;
+}
+
+.textInput :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--raw-rgba-23-59-105-0-16);
+}
+
+.textInput :global(legend) {
+  width: 0;
+}
+
+.inlineInputShell {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 4px;
+  border: 1px solid var(--raw-rgba-23-59-105-0-16);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.inlineNativeInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  border: 0;
+  outline: 0;
+  padding: 0 12px;
+  background: transparent;
+  color: var(--raw-173b69);
+  font: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.inlineNativeInput::placeholder {
+  color: var(--raw-8aa0bd);
+  font-weight: 400;
+  opacity: 1;
+}
+
+.inlineNativeButton {
+  flex: 0 0 160px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--raw-173b69);
+  color: var(--raw-ffffff);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.inlineNativeButton:hover {
+  background: var(--raw-244f84);
+}
+
+.inlineNativeInput:disabled {
+  color: var(--raw-173b69);
+  cursor: default;
+  opacity: 1;
+}
+
+.inlineNativeButton:disabled,
+.datePickerButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.saveButton {
+  min-width: 168px;
+  height: 42px;
+  border-radius: 6px;
+  background: var(--raw-173b69) !important;
+  color: var(--raw-ffffff) !important;
+  font-size: 14px;
+  text-transform: none;
+}
+
+.cancelButton {
+  min-width: 120px;
+  height: 42px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-transform: none;
+}
+
+.saveButton:disabled {
+  background: var(--status-neutral-bg) !important;
+  color: var(--status-neutral-text) !important;
+  cursor: not-allowed;
+}
+
+.dateInputShell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--raw-rgba-23-59-105-0-16);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.dateNativeInput {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  outline: 0;
+  padding: 0 42px 0 12px;
+  background: transparent;
+  color: var(--raw-173b69);
+  font: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dateNativeInput:disabled {
+  color: var(--raw-173b69);
+  cursor: default;
+  opacity: 1;
+}
+
+.dateNativeInput::-webkit-calendar-picker-indicator {
+  opacity: 0;
+}
+
+.datePickerButton {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  color: var(--raw-8aa0bd);
+  cursor: pointer;
+}
+
+.drawerPaper {
+  width: min(100vw, 440px);
+}
+
+.timeline {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timelineItem {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface-control-bg-soft);
+}
+
+.createOptions {
+  display: grid;
+  gap: 16px;
+  padding: 26px 28px 28px;
+}
+
+.createOption {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 98px;
+  padding: 14px 18px;
+  border: 2px solid var(--raw-rgba-23-59-105-0-1);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.createOption:hover {
+  border-color: var(--action-primary-bg);
+  background: var(--surface-control-bg-strong);
+}
+
+.createOptionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--surface-control-border-strong);
+  border-radius: 20px;
+  background: var(--surface-control-bg-soft);
+  color: var(--action-primary-bg);
+  flex: 0 0 auto;
+}
+
+.createOptionContent {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.createOptionTitle {
+  color: var(--raw-173b69);
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
+.createOptionDescription {
+  color: var(--raw-6b84a5);
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+.planFieldFull {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 7px;
+}
+
+.planTextarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid var(--raw-rgba-23-59-105-0-16);
+  border-radius: 6px;
+  outline: 0;
+  resize: vertical;
+  background: var(--surface);
+  color: var(--raw-173b69);
+  font: inherit;
+  font-weight: 600;
+}
+
+.planTextarea::placeholder {
+  color: var(--input-placeholder);
+  font-weight: 400;
+  opacity: 1;
+}
+
+.planPricingPanel {
+  padding: 20px;
+  border: 1px solid var(--raw-rgba-23-59-105-0-16);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.planPricingPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--raw-rgba-23-59-105-0-08);
+}
+
+.planPricingPanelTitle {
+  color: var(--raw-173b69);
+  font-size: 0.96rem;
+  line-height: 1.2;
+}
+
+.planPricingDeleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--raw-ef4444) 24%, transparent);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--raw-ef4444);
+  cursor: pointer;
+}
+
+.planPricingDeleteButton:hover {
+  background: color-mix(in srgb, var(--raw-ef4444) 8%, transparent);
+}
+
+.planMetadata {
+  max-width: 100%;
+  color: var(--raw-244f84);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.planTrialSection {
+  display: grid;
+  gap: 12px;
+}
+
+.planTrialLabel {
+  color: var(--raw-173b69);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.planTrialControlRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 62px;
+  padding: 10px 22px 10px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.planTrialToggleLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--raw-173b69);
+  font-weight: 700;
+}
+
+.planTrialDaysControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--raw-6b84a5);
+  font-weight: 700;
+}
+
+.planTrialDaysInput {
+  width: 90px;
+}
+
+.planTrialDaysInput :global(.MuiOutlinedInput-root) {
+  min-height: 40px;
+}
+
+.planTrialDaysInput :global(input) {
+  color: var(--raw-173b69);
+  font-weight: 700;
+}
+
+.planFeatureList {
+  display: grid;
+  gap: 10px;
+}
+
+.planFeatureRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px 32px;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--surface-control-border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.planFeatureInput {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--raw-rgba-23-59-105-0-16);
+  border-radius: 6px;
+  outline: 0;
+  color: var(--raw-173b69);
+  font: inherit;
+  font-weight: 700;
+}
+
+.planDeleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--raw-ef4444);
+  cursor: pointer;
+  padding: 0;
+}
+
+.planAddActionRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.planSmallDialogPaper {
+  width: min(710px, calc(100vw - 48px));
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.planDialogGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 28px;
+}
+
+@media (max-width: 960px) {
+  .planCreateLayout {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100% !important;
+    align-content: stretch !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+  }
+
+  .planCreateSidebar {
+    height: auto;
+    overflow: hidden !important;
+  }
+
+  .planCreateContent {
+    height: 100%;
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 12px;
+  }
+
+  .panelHeader {
+    grid-template-columns: 1fr;
+  }
+
+  .panelActions {
+    justify-content: stretch;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .dialogGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .planDialogGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .planTrialControlRow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .createOptions {
+    padding: 22px 18px 24px;
+  }
+
+  .createOption {
+    grid-template-columns: 72px minmax(0, 1fr);
+    min-height: 96px;
+    gap: 16px;
+    border-radius: 18px;
+  }
+
+  .createOptionIcon {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+  }
+}
+.page {
+  display: grid;
+  height: calc(100dvh - 88px);
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px;
+  background: var(--admin-page-bg);
+}
+
+.shell {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.planCreateStandalone .shell {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.planStepHeader {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--raw-rgba-23-59-105-0-08);
+}
+
+.planStepTitle {
+  color: var(--raw-173b69);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.planSectionSubtitle {
+  color: var(--raw-6b84a5);
+  font-size: 0.88rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: var(--surface-control-bg-soft);
+}
+
+.tabButton,
+.tabButton:global(.MuiButton-root) {
+  min-width: max-content;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--surface-control-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabButtonActive,
+.tabButtonActive:global(.MuiButton-root) {
+  border-color: var(--action-primary-bg);
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+}
+
+.statusBadge {
+  min-width: 92px;
+  height: 28px;
+  border-radius: 999px;
+  border: 0;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.statusBadge.statusBadgeActive {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.statusBadge.statusBadgeDanger {
+  background: var(--error-bg);
+  color: var(--danger);
+}
+
+.statusBadge.statusBadgeWarning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.statusBadge.statusBadgeNeutral {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-text);
+}
+
+.billingFormDialogPaper:global(.MuiDialog-paper) {
+  width: min(760px, calc(100vw - 40px));
+  max-width: min(760px, calc(100vw - 40px));
+}
+
+.createDialogContent {
+  padding: 0;
+  background: var(--surface);
+}
+
+.dialogGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 26px;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.fieldLabel {
+  color: var(--raw-173b69);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.required {
+  color: var(--raw-ef4444);
+  margin-left: 2px;
+}
+
+.textInput :global(.MuiOutlinedInput-root) {
+  min-height: 42px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.textInput :global(.MuiInputLabel-root) {
+  display: none;
+}
+
+.textInput :global(.MuiOutlinedInput-input) {
+  padding: 10px 12px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--raw-173b69);
+}
+
+.textInput :global(.MuiSelect-select) {
+  display: flex;
+  align-items: center;
+}
+
+.textInput :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--raw-rgba-23-59-105-0-16);
+}
+
+.textInput :global(legend) {
+  width: 0;
+}
+
+.inlineInputShell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 4px;
+  border: 1px solid var(--raw-rgba-23-59-105-0-16);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.inlineTextInput {
+  min-width: 0;
+}
+
+.inlineTextInput :global(.MuiOutlinedInput-root) {
+  min-height: 32px;
+  background: transparent;
+}
+
+.inlineTextInput :global(.MuiOutlinedInput-notchedOutline) {
+  border: 0;
+}
+
+.inlineTextInput :global(.MuiOutlinedInput-input) {
+  height: 32px;
+  padding: 0 12px;
+  color: var(--raw-173b69);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.inlineTextInput :global(.MuiOutlinedInput-input)::placeholder {
+  color: var(--raw-8aa0bd);
+  font-weight: 400;
+  opacity: 1;
+}
+
+.inlineActionButton:global(.MuiButton-root) {
+  flex: 0 0 160px;
+  min-width: 160px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--raw-173b69);
+  color: var(--raw-ffffff);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.inlineActionButton:global(.MuiButton-root):hover {
+  background: var(--raw-244f84);
+}
+
+.inlineTextInput :global(.MuiInputBase-input.Mui-disabled) {
+  -webkit-text-fill-color: var(--raw-173b69);
+  color: var(--raw-173b69);
+  cursor: default;
+  opacity: 1;
+}
+
+.inlineActionButton:global(.Mui-disabled) {
+  background: var(--raw-173b69);
+  color: var(--raw-ffffff);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.saveButton {
+  min-width: 168px;
+  height: 42px;
+  border-radius: 6px;
+  background: var(--raw-173b69) !important;
+  color: var(--raw-ffffff) !important;
+  font-size: 14px;
+  text-transform: none;
+}
+
+.saveButton:disabled {
+  background: var(--status-neutral-bg) !important;
+  color: var(--status-neutral-text) !important;
+  cursor: not-allowed;
+}
+
+.createOptions {
+  display: grid;
+  gap: 16px;
+  padding: 26px 28px 28px;
+}
+
+.createOption,
+.createOption:global(.MuiButton-root) {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 98px;
+  padding: 14px 18px;
+  border: 2px solid var(--raw-rgba-23-59-105-0-1);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.createOption:hover {
+  border-color: var(--action-primary-bg);
+  background: var(--surface-control-bg-strong);
+}
+
+.createOptionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--surface-control-border-strong);
+  border-radius: 20px;
+  background: var(--surface-control-bg-soft);
+  color: var(--action-primary-bg);
+  flex: 0 0 auto;
+}
+
+.createOptionContent {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.createOptionTitle {
+  color: var(--raw-173b69);
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
+.createOptionDescription {
+  color: var(--raw-6b84a5);
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 12px;
+  }
+
+  .dialogGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .createOptions {
+    padding: 22px 18px 24px;
+  }
+
+  .createOption {
+    grid-template-columns: 72px minmax(0, 1fr);
+    min-height: 96px;
+    gap: 16px;
+    border-radius: 18px;
+  }
+
+  .createOptionIcon {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+  }
+}

@@ -1,0 +1,599 @@
+.page {
+  min-height: 0;
+  min-width: 0;
+  overflow: visible;
+  padding: 0 4px 18px 0;
+}
+
+.modalHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  min-height: 64px;
+  width: 100%;
+  min-width: 0;
+}
+
+.headerTitle {
+  justify-self: center;
+  color: var(--raw-173b69);
+  font-size: clamp(2rem, 2.4vw, 2.7rem);
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 16px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.backButton,
+.jumpButton,
+.headerIconButton,
+.sectionActionButton,
+.viewMoreButton,
+.contactButton,
+.uploadButton {
+  text-transform: none;
+}
+
+.backButton {
+  min-width: auto;
+  padding: 0 !important;
+  color: var(--raw-173b69);
+  font-size: 1.05rem;
+  font-weight: 700;
+  justify-self: start;
+}
+
+.topSearch {
+  width: min(100%, 370px);
+}
+
+.topSearch :global(.MuiInputLabel-root) {
+  display: none;
+}
+
+.topSearch :global(.MuiOutlinedInput-root) {
+  min-height: 54px;
+  border-radius: 14px;
+  background: var(--raw-rgba-255-255-255-0-98);
+}
+
+.topSearch :global(.MuiOutlinedInput-input) {
+  padding: 12px 0;
+  color: var(--raw-173b69);
+  font-size: 1.1rem;
+}
+
+.topSearch :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--raw-rgba-23-59-105-0-16);
+}
+
+.topSearch :global(.MuiInputAdornment-positionStart) {
+  margin-right: 10px;
+}
+
+.searchIcon {
+  color: var(--raw-6b84a5);
+}
+
+.jumpButton {
+  min-width: 114px;
+  height: 54px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.headerIconButton,
+.sectionActionButton {
+  min-width: 54px;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  padding: 0;
+}
+
+.layout {
+  width: 100%;
+  min-height: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+  gap: 22px;
+  align-items: start;
+}
+
+.leftCol,
+.rightCol {
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: grid;
+  gap: 22px;
+  align-content: start;
+  overflow: visible;
+}
+
+.heroCard,
+.sectionCard,
+.sideCard {
+  border-radius: 24px;
+  background: var(--raw-rgba-255-255-255-0-96);
+  box-shadow:
+    0 3px 10px var(--raw-rgba-18-64-112-0-08),
+    0 14px 34px var(--raw-rgba-15-23-42-0-08);
+}
+
+.heroCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 28px;
+  overflow: hidden;
+  background: var(--hero-card-bg);
+  color: var(--raw-ffffff);
+}
+
+.heroAvatarWrap {
+  position: relative;
+}
+
+.avatar {
+  width: 108px;
+  height: 108px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, var(--raw-f8fafc), var(--raw-dbeafe));
+  color: var(--raw-173b69);
+  font-size: 2.15rem;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 5px var(--raw-rgba-255-255-255-0-16);
+}
+
+.heroMeta {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.heroName {
+  font-size: 1.3rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.heroEmail {
+  font-size: 0.96rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heroChipRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.verificationChip,
+.activationChip,
+.statusChip,
+.planChip,
+.stepStatus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.verificationChip {
+  background: var(--raw-f0e5ff);
+  color: var(--raw-6f37e9);
+}
+
+.activationChipActive {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.activationChipDeactivated {
+  background: var(--error-bg);
+  color: var(--danger);
+}
+
+.heroActions {
+  display: grid;
+  gap: 18px;
+  justify-items: end;
+  min-width: 0;
+}
+
+.statusChip {
+  min-width: 120px;
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-text);
+}
+
+.statusChipActive {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.statusChipDanger {
+  background: var(--error-bg);
+  color: var(--danger);
+}
+
+.statusChipWarning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.statusChipNeutral {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-text);
+}
+
+.sectionCard,
+.sideCard {
+  overflow: hidden;
+}
+
+.sectionCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+  padding: 18px 22px;
+  box-shadow: 0 6px 18px var(--raw-rgba-15-23-42-0-08);
+}
+
+.sectionCardHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.headerIconWrap {
+  width: 46px;
+  height: 46px;
+  border: 4px solid var(--raw-2f6af0);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--raw-2f6af0);
+  flex-shrink: 0;
+}
+
+.sectionCardTitle {
+  color: var(--raw-173b69);
+  font-size: 1.1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sectionCardActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.infoBody {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px 28px;
+  padding: 24px 28px 28px;
+}
+
+.infoField {
+  min-width: 0;
+}
+
+.label {
+  color: var(--raw-74839a);
+  font-size: 1.02rem;
+  margin-bottom: 6px;
+}
+
+.value {
+  color: var(--raw-173b69);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.inlineValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.copyButton,
+.copyButton:global(.MuiIconButton-root) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--raw-173b69);
+  cursor: pointer;
+  padding: 0;
+}
+
+.copyButton:hover,
+.copyButton:global(.MuiIconButton-root):hover {
+  background: var(--raw-c9d9fb);
+  color: var(--raw-2f6af0);
+}
+
+.contactActions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 22px;
+}
+
+.contactButton {
+  height: 54px;
+  border-radius: 8px;
+  border: 2px solid var(--raw-2f6af0);
+  color: var(--raw-2f6af0);
+  font-weight: 700;
+}
+
+.listBody,
+.subscriptionList {
+  display: grid;
+  padding: 18px 28px;
+}
+
+.stepRow,
+.subscriptionRow,
+.documentRow {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--raw-rgba-23-59-105-0-08);
+}
+
+.stepRow {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  min-height: 54px;
+}
+
+.stepLabel {
+  color: var(--raw-74839a);
+  font-size: 1.05rem;
+}
+
+.stepStatusCompleted {
+  color: var(--status-success-text);
+}
+
+.stepStatusProgress,
+.stepStatusPending {
+  color: var(--status-neutral-text);
+}
+
+.subscriptionRow {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  min-height: 72px;
+}
+
+.subscriptionAmount {
+  color: var(--raw-173b69);
+  margin-top: 4px;
+}
+
+.planChipCurrent {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.planChipLast {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.sideCard {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  align-self: start;
+}
+
+.sideCardBody,
+.assignedUserList,
+.documentList {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+}
+
+.activityItem {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  color: var(--raw-173b69);
+}
+
+.activityTitle {
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.activityTime {
+  color: var(--raw-36577e);
+  font-size: 0.96rem;
+}
+
+.toneBlue {
+  background: var(--raw-c9d9fb);
+}
+
+.toneGreen {
+  background: var(--raw-d3ebdc);
+}
+
+.toneViolet {
+  background: var(--raw-eedcf9);
+}
+
+.toneSlate {
+  background: var(--raw-f1f1f1);
+}
+
+.viewMoreButton {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 8px;
+  border: 2px solid var(--raw-2f6af0);
+  color: var(--raw-2f6af0);
+  font-weight: 700;
+}
+
+.documentMeta {
+  min-width: 0;
+}
+
+.documentName {
+  color: var(--raw-173b69);
+}
+
+.documentSub {
+  color: var(--raw-36577e);
+  font-size: 0.86rem;
+}
+
+.uploadButton {
+  min-width: 120px;
+  height: 42px;
+  border-radius: 8px;
+  border: 2px solid var(--raw-2f6af0);
+  background: var(--raw-ffffff);
+  color: var(--raw-2f6af0);
+  font-weight: 700;
+}
+
+.uploadButton:hover {
+  border-color: var(--raw-2f6af0);
+  background: var(--raw-c9d9fb);
+  color: var(--raw-2f6af0);
+}
+
+.documentRow {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 74px;
+  padding: 10px 6px;
+}
+
+.documentIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--raw-c9d9fb);
+  color: var(--raw-2f6af0);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+:global([data-theme="dark"]) .topSearch :global(.MuiOutlinedInput-root),
+:global([data-theme="dark"]) .sectionCard,
+:global([data-theme="dark"]) .sideCard {
+  background: var(--panel-elevated);
+}
+
+:global([data-theme="dark"]) .headerTitle,
+:global([data-theme="dark"]) .backButton,
+:global([data-theme="dark"]) .sectionCardTitle,
+:global([data-theme="dark"]) .value,
+:global([data-theme="dark"]) .documentName {
+  color: var(--text-primary);
+}
+
+:global([data-theme="dark"]) .label,
+:global([data-theme="dark"]) .stepLabel,
+:global([data-theme="dark"]) .documentSub {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1280px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rightCol {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .heroCard,
+  .infoBody,
+  .contactActions,
+  .rightCol {
+    grid-template-columns: 1fr;
+  }
+
+  .heroActions {
+    width: 100%;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .modalHeader {
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .modalHeader::-webkit-scrollbar {
+    display: none;
+  }
+
+  .headerTitle {
+    font-size: 1.55rem;
+  }
+
+  .topSearch {
+    width: 180px;
+  }
+
+  .stepRow,
+  .subscriptionRow,
+  .documentRow {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}

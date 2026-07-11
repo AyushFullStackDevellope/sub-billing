@@ -1,0 +1,346 @@
+.avatar {
+  width: 32px !important;
+  height: 32px !important;
+  border: 1px solid var(--surface-control-border-strong);
+  background: var(--surface-control-bg-strong) !important;
+  color: var(--raw-173b69) !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+}
+
+.cellEmpty {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cellSingleUser {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 9px;
+  min-width: 0;
+}
+
+.cellSingleUserName {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatarGroupTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.avatarGroupTrigger:global(.MuiButton-root) {
+  min-width: 0;
+  padding: 0;
+  justify-content: flex-start;
+  line-height: 1;
+}
+
+.avatarGroupTrigger:focus-visible {
+  border-radius: 999px;
+  outline: 2px solid var(--action-primary-bg);
+  outline-offset: 3px;
+}
+
+.avatarStack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.avatarStackItem {
+  display: inline-flex;
+  margin-left: -8px;
+}
+
+.avatarStackItem:first-child {
+  margin-left: 0;
+}
+
+.avatarStackItem .avatar {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.moreBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  margin-left: -8px;
+  padding: 0 8px;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 0 1px var(--surface-control-border);
+}
+
+.popoverPaper {
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(360px, calc(100vh - 96px));
+  border: 1px solid var(--surface-control-border);
+  border-radius: 10px !important;
+  background: var(--surface) !important;
+  box-shadow: var(--panel-shadow) !important;
+  overflow: hidden;
+}
+
+.popoverHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--surface-control-border);
+  color: var(--text-primary);
+}
+
+.popoverTitle {
+  font-size: 0.92rem;
+}
+
+.popoverCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--surface-control-bg-strong);
+  color: var(--raw-173b69);
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.popoverListWrap {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.listEmpty {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list {
+  display: grid;
+}
+
+.listItem {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 14px;
+}
+
+.listItem + .listItem {
+  border-top: 1px solid var(--surface-control-border);
+}
+
+.listItemMeta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.listItemName,
+.listItemDetail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listItemName {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.listItemDetail {
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.listItemDetailLabel {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.dialogPaper:global(.MuiDialog-paper) {
+  width: min(760px, calc(100vw - 40px));
+  max-width: min(760px, calc(100vw - 40px));
+}
+
+.dialogBody {
+  display: grid;
+  gap: 16px;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.fieldLabel {
+  color: var(--raw-173b69);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.autocomplete :global(.MuiOutlinedInput-root) {
+  align-items: flex-start;
+  min-height: 44px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.autocomplete :global(.MuiAutocomplete-inputRoot) {
+  padding: 4px 42px 4px 8px !important;
+}
+
+.autocomplete :global(.MuiAutocomplete-input) {
+  min-width: 150px !important;
+  padding: 7px 4px !important;
+  color: var(--raw-173b69);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.autocomplete :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--raw-rgba-23-59-105-0-16);
+}
+
+.autocomplete :global(.MuiFormHelperText-root) {
+  margin-left: 0;
+}
+
+.optionItem {
+  display: block !important;
+  min-height: auto !important;
+  padding: 0 !important;
+}
+
+.optionRow {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+}
+
+.optionAvatar {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.optionMeta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.optionName,
+.optionDetail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionName {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.optionDetail {
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.selectedChip:global(.MuiChip-root) {
+  max-width: min(100%, 240px);
+  height: 30px;
+  border-radius: 999px;
+  background: var(--surface-control-bg-strong);
+  color: var(--text-primary);
+}
+
+.selectedChip :global(.MuiChip-label) {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+.selectedChip :global(.MuiAvatar-root) {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 0.68rem !important;
+}
+
+.saveButton {
+  min-width: 168px;
+  height: 42px;
+  border-radius: 6px;
+  background: var(--raw-173b69) !important;
+  color: var(--raw-ffffff) !important;
+  font-size: 14px;
+  text-transform: none;
+}
+
+.saveButton:disabled {
+  background: var(--status-neutral-bg) !important;
+  color: var(--status-neutral-text) !important;
+  cursor: not-allowed;
+}
+
+.cancelButton {
+  min-width: 120px;
+  height: 42px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-transform: none;
+}

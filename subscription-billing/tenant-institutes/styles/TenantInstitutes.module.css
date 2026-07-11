@@ -1,0 +1,19 @@
+.dialogBody,
+.drawerBody {
+  display: grid;
+  gap: 16px;
+  padding: 20px 24px 24px;
+}
+
+.dialogPaper {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cancelButton {
+  min-width: 120px;
+  height: 42px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-transform: none;
+}

@@ -1,0 +1,233 @@
+.planCreateStandalone {
+  display: grid;
+  height: 100vh;
+  padding: 16px;
+  overflow: hidden;
+  background: var(--admin-page-bg);
+}
+
+.planCreateStandalone .shell {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.planCreateShell {
+  height: 100%;
+  min-height: 0;
+}
+
+.planCreateLayout {
+  height: 100%;
+  min-height: 0;
+}
+
+.planCreateContent {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.planStepPanel {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.planDescriptionInput :global(.MuiOutlinedInput-root) {
+  width: 100%;
+  min-height: 120px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.planDescriptionInput :global(.MuiOutlinedInput-inputMultiline) {
+  color: var(--raw-173b69);
+  font-weight: 600;
+}
+
+.planPricingPanel {
+  padding: 20px;
+  border: 1px solid var(--raw-rgba-23-59-105-0-16);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.planPricingPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--raw-rgba-23-59-105-0-08);
+}
+
+.planPricingPanelTitle {
+  color: var(--raw-173b69);
+  font-size: 0.96rem;
+  line-height: 1.2;
+}
+
+.planPricingDeleteButton:global(.MuiIconButton-root) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--raw-ef4444) 24%, transparent);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--raw-ef4444);
+  padding: 0;
+}
+
+.planPricingDeleteButton:global(.MuiIconButton-root):hover {
+  background: color-mix(in srgb, var(--raw-ef4444) 8%, transparent);
+}
+
+.planMetadata {
+  max-width: 100%;
+  color: var(--raw-244f84);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.planTrialSection {
+  display: grid;
+  gap: 12px;
+}
+
+.planTrialLabel {
+  color: var(--raw-173b69);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.planTrialControlRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 62px;
+  padding: 10px 22px 10px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.planTrialToggleLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--raw-173b69);
+  font-weight: 700;
+}
+
+.planTrialDaysControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--raw-6b84a5);
+  font-weight: 700;
+}
+
+.planTrialDaysLabel {
+  color: var(--raw-6b84a5);
+  font-weight: 700;
+}
+
+.planTrialDaysInput {
+  width: 90px;
+}
+
+.planTrialDaysInput :global(.MuiOutlinedInput-root) {
+  min-height: 40px;
+}
+
+.planTrialDaysInput :global(input) {
+  color: var(--raw-173b69);
+  font-weight: 700;
+}
+
+.planFeatureList {
+  display: grid;
+  gap: 10px;
+}
+
+.planFeatureRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px 32px;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--surface-control-border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.planFeatureInput :global(.MuiOutlinedInput-root) {
+  width: 100%;
+  height: 42px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.planFeatureInput :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: var(--raw-rgba-23-59-105-0-16);
+}
+
+.planFeatureInput :global(.MuiOutlinedInput-input) {
+  padding: 0 14px;
+  color: var(--raw-173b69);
+  font-weight: 700;
+}
+
+.planFeatureInput :global(.MuiInputLabel-root) {
+  display: none;
+}
+
+.planFeatureInput :global(legend) {
+  width: 0;
+}
+
+.planDeleteButton:global(.MuiIconButton-root) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--raw-ef4444);
+  padding: 0;
+}
+
+.planAddActionRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 960px) {
+  .planCreateLayout {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100% !important;
+    align-content: stretch !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+  }
+
+  .planCreateContent {
+    height: 100%;
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .planTrialControlRow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
